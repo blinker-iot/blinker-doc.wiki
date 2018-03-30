@@ -16,13 +16,13 @@ ios版审核中，很快上线，敬请期待
   
 将下载好的blinker库解压到 **我的电脑>文档>Arduino>libraries** 文件夹中  
 打开Arduino IDE，通过 **文件>示例>Blinker>Blinker_Button>Button_WiFi** 打开例程Button_WiFi  
-将程序开头的宏修改为之前APP中显示的数据键名，例如“btn-clz”  
 再程序中找到保存WiFi名称和密码的变量，填入你要连接的WiFi名和密码，如：  
 ```
 char ssid[] = "abcdefg"; //你的WiFi热点名称
 char pswd[] = "123456789"; //你的WiFi密码
 ```
-编译并下载程序到WiFiduino，打开串口调试器。如果看到输出“Connected”和IP地址，说明WiFiduino已成功连接到WiFi  
+编译并下载程序到WiFiduino，打开串口调试器  
+如果看到输出“Connected”和IP地址，说明WiFiduino已成功连接到WiFi  
   
   
 # 3.在app中添加设备，并布局界面  
