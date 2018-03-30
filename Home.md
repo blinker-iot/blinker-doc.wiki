@@ -11,14 +11,14 @@ github：https://github.com/blinker-iot
 blinker当前接入方式有二：**蓝牙** 和 **WiFi**，理论上只要是支持蓝牙或者WiFi的设备，都可以使用blinker连接  
 我们提供了对主流硬件平台支持，点击你希望使用的设备和接入方式，即可查看快速接入教程 
    
-## Arduino  
+***Arduino***  
 [Arduino&蓝牙模块](https://github.com/blinker-iot/blinker-doc/wiki/使用Arduino&蓝牙接入)  
-## WiFiduino / esp8266开发板  
+***WiFiduino / esp8266开发板***  
 [esp8266&WiFi](https://github.com/blinker-iot/blinker-doc/wiki/使用esp8266&WiFi接入)  
-## esp32开发板  
+***esp32开发板***  
 [esp32&WiFi](https://github.com/blinker-iot/blinker-doc/wiki/使用esp32&WiFi接入)  
 [esp32&蓝牙](https://github.com/blinker-iot/blinker-doc/wiki/使用esp32&蓝牙接入)  
-## 树莓派 / Linux开发板  
+***树莓派 / Linux开发板***  
 [树莓派&WiFi]()
 [树莓派&蓝牙]()
 
