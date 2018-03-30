@@ -1,4 +1,4 @@
-## 1.准备工作
+# 1.准备工作
 ### 硬件准备  
 WiFiduino 或 esp8266开发板  
 可淘宝搜索 WiFiduino 自行购买  
@@ -7,12 +7,13 @@ WiFiduino 或 esp8266开发板
 安装方法可见：https://www.arduino.cn/thread-75969-1-1.html  
 
 **下载并安装blinker APP**  
-android下载链接：https://cdn.clz.me/blinker/blinker.apk  
+android下载链接：https://github.com/blinker-iot/app-release
 ios版审核中，很快上线，敬请期待  
   
   
-## 2.下载blinker Arduino库，并上传例程  
-下载地址：https://github.com/blinker-iot/blinker-library  
+# 2.下载blinker Arduino库，并上传例程  
+[点击下载](https://github.com/blinker-iot/blinker-library/archive/master.zip)
+  
 将下载好的blinker库解压到 **我的电脑>文档>Arduino>libraries** 文件夹中  
 打开Arduino IDE，通过 **文件>示例>Blinker>Blinker_Button>Button_WiFi** 打开例程Button_WiFi  
 将程序开头的宏修改为之前APP中显示的数据键名，例如“btn-clz”  
@@ -24,7 +25,7 @@ char pswd[] = "123456789"; //你的WiFi密码
 编译并下载程序到WiFiduino，打开串口调试器。如果看到输出“Connected”和IP地址，说明WiFiduino已成功连接到WiFi  
   
   
-## 3.在app中添加设备，并布局界面  
+# 3.在app中添加设备，并布局界面  
 添加设备  
 
 布局界面  

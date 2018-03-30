@@ -1,35 +1,38 @@
-1.硬件准备
-ESP32开发板可以接入的无线网络
+# 1.准备工作
+### 硬件准备  
+WiFiduino32 或 esp32开发板  
+可淘宝搜索 WiFiduino 自行购买  
+### 软件准备  
+**Arduino IDE需安装好esp32扩展**  
+安装方法可见：https://github.com/espressif/arduino-esp32
 
-2.软件准备
-Arduino IDE 中按 安装方法 安装 esp32-arduino
-Android 手机中安装 Blinker APP
-IOS版本待上线
-
-##3.下载blinker-library
-下载blinker-library
-打开Arduino IDE，在菜单栏中点击 项目>加载库>添加一个 .ZIP库
-选择刚才下载的 blinker-library.zip 
-IDE显示 "库已经加入，请检查”导入库“菜单" 表示添加库成功
-
-4.下载示例代码
-在 Arduino IDE 菜单栏中点击 文件>示例>Blinker>Blinker_Button>Button_WiFi
-
-打开 Button_BLE 示例后，在示例中配置开发板信息
-工具>开发板  选择对应的ESP32开发板型号
-工具>端口     选择对应的端口
-```
-char ssid[] = "<Your WiFi network SSID or name>";
-char pswd[] = "<Your WiFi network WPA password or WEP key>";
-```
-
-填写将接入的无线网络名(ssid)与密码(pswd)
-
-完成开发板配置后点击上传，等待示例编译下载完成
-下载完成后打开串口监视器显示如下，表示示例下载成功
+**下载并安装blinker APP**  
+android下载链接：https://github.com/blinker-iot/app-release
+ios版审核中，很快上线，敬请期待  
   
+# 2.下载blinker Arduino库，并上传例程  
+[点击下载](https://github.com/blinker-iot/blinker-library/archive/master.zip)
+  
+将下载好的blinker库解压到 **我的电脑>文档>Arduino>libraries** 文件夹中  
+打开Arduino IDE，通过 **文件>示例>Blinker>Blinker_Button>Button_WiFi** 打开例程Button_WiFi  
+将程序开头的宏修改为之前APP中显示的数据键名，例如“btn-clz”  
+再程序中找到保存WiFi名称和密码的变量，填入你要连接的WiFi名和密码，如：  
+```
+char ssid[] = "abcdefg"; //你的WiFi热点名称
+char pswd[] = "123456789"; //你的WiFi密码
+```
+编译并下载程序到WiFiduino32，打开串口调试器。如果看到输出“Connected”和IP地址，说明WiFiduino已成功连接到WiFi  
+  
+  
+## 3.在app中添加设备，并布局界面  
+添加设备  
 
-5.添加设备
+布局界面  
+
+在app上，解锁布局后，点击按键，即可看到生成的键值  
+ 
+
+# 3.在app中添加设备，并布局界面  
 
 
 完成设备添加后，添加一个按键(Button)

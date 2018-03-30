@@ -1,4 +1,4 @@
-## 1.准备工作
+# 1.准备工作
 ### 硬件准备  
 Arduino UNO + ble蓝牙串口模块  
 推荐以下蓝牙模块：  
@@ -18,22 +18,22 @@ AT09 （默认波特率9600）
 安装方法可见：https://www.arduino.cn/thread-75969-1-1.html  
 
 **下载并安装blinker APP**  
-android下载链接：https://cdn.clz.me/blinker/blinker.apk  
+android下载链接：https://github.com/blinker-iot/app-release
 ios版审核中，很快上线，敬请期待  
 
-## 2.在app中添加设备，并布局界面
+# 2.在app中添加设备，并布局界面
 添加设备  
 
 布局界面  
 
 
-## 3.下载blinker Arduino库，并上传例程
-#### 方法1 github下载安装：  
-https://github.com/i3water/blinker-library  
-将下载好的blinker库解压到 我的电脑>文档>Arduino>libraries 文件夹中。  
-
-#### 方法2 通过Arduino IDE库管理器安装  
+# 3.下载blinker Arduino库，并上传例程
+[点击下载](https://github.com/blinker-iot/blinker-library/archive/master.zip)
+  
+将下载好的blinker库解压到 **我的电脑>文档>Arduino>libraries** 文件夹中  
+   
 通过**文件菜单>示例>Blinker>Blinker_Button>Button_BLE**打开例程**Button_BLE**  
+
 将程序开头的宏修改为之前APP中显示的**数据键名**，例如“btn-clz”  
 
 
