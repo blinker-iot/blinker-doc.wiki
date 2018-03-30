@@ -10,8 +10,8 @@
 [esp32开发板&WiFi](https://github.com/blinker-iot/blinker-doc/wiki/使用esp32&WiFi接入)  
 
 # APP使用  
-添加设备  
-自定义界面  
+[添加设备](https://github.com/blinker-iot/blinker-doc/wiki/添加设备)  
+[自定义界面](https://github.com/blinker-iot/blinker-doc/wiki/自定义界面)  
 
 # 设备开发 
 [硬件支持情况](https://github.com/blinker-iot/blinker-doc/wiki/%E7%A1%AC%E4%BB%B6%E6%94%AF%E6%8C%81%E6%83%85%E5%86%B5)   
