@@ -18,7 +18,7 @@ AT09 （默认波特率9600）
 [点击去下载](https://www.arduino.cn/thread-5838-1-1.html)
 
 **下载并安装blinker APP**  
-[android下载](https://github.com/blinker-iot/app-release)
+[android下载](https://github.com/blinker-iot/app-release)  
 ios版审核中，很快上线，敬请期待  
 
 # 2.在app中添加设备，并布局界面
