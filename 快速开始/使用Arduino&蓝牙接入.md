@@ -1,4 +1,5 @@
-## 1.硬件准备
+## 1.准备工作
+### 硬件准备  
 Arduino UNO + ble蓝牙串口模块
 推荐以下蓝牙模块：
 openjumper ble串口模块 （默认波特率9600）
@@ -10,23 +11,22 @@ AT09 （默认波特率9600）
 
 以上模块我们测试了兼容性，其他蓝牙串口模块暂不确定能否适配
 
-将串口BLE模块的 TXD连接到UNO的2号引脚，RXD连接到UNO的3号引脚
+将串口BLE模块的 TXD连接到UNO的2号引脚，RXD连接到UNO的3号引脚 
+### 软件准备  
+**Arduino IDE需安装好esp8266扩展**  
+安装方法可见：https://www.arduino.cn/thread-75969-1-1.html  
 
+**下载并安装blinker APP**  
+android下载链接：https://cdn.clz.me/blinker/blinker.apk  
+ios版审核中，很快上线，敬请期待  
 
-## 2.下载并安装blinker
-android版：
-https://cdn.clz.me/blinker/blinker.apk
-
-ios版：
-app store搜索blinker
-
-## 3.在app中添加设备，并布局界面
+## 2.在app中添加设备，并布局界面
 添加设备
 
 布局界面
 
 
-## 4.下载blinker Arduino库，并上传例程
+## 3.下载blinker Arduino库，并上传例程
 #### 方法1 github下载安装：
 https://github.com/i3water/blinker-library
 将下载好的blinker库解压到 我的电脑>文档>Arduino>libraries 文件夹中。
