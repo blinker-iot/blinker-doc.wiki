@@ -26,9 +26,8 @@ char pswd[] = "123456789"; //你的WiFi密码
 如果看到输出“Connected”和IP地址，说明WiFiduino已成功连接到WiFi  
   
   
-## 3.在app中添加设备 
-添加设备  
-![添加设备](https://github.com/blinker-iot/blinker-doc/blob/master/img/blinker-adddevice-8266.gif)
+## 3.在app中添加设备  
+![添加设备](https://github.com/blinker-iot/blinker-doc/blob/master/img/blinker-adddevice-8266.gif)  
 如搜索结果未看到你的设备，请多等几秒  
  
 ## 恭喜！一切就绪  
