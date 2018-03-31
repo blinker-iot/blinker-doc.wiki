@@ -44,3 +44,5 @@ Blinker.begin(4, 5, 115200); // 设置数字IO 4(RX) 5(TX) 及波特率 115200 b
 
 ## 恭喜！一切就绪  
 在APP中点击刚才你添加的设备，即可进入控制界面，点点按钮就可以控制Arduino上的LED灯开关啦  
+想制作与众不同的物联网设备？  
+了解下 [自定义界面](https://github.com/blinker-iot/blinker-doc/wiki/自定义界面) 和 [blinker库](https://github.com/blinker-iot/blinker-library)吧  
