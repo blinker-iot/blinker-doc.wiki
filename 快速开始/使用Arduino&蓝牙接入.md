@@ -21,10 +21,8 @@ AT09 （默认波特率9600）
 [android下载](https://github.com/blinker-iot/app-release)  
 ios版审核中，很快上线，敬请期待  
 
-# 2.在app中添加设备，并布局界面
-添加设备  
-
-布局界面  
+# 2.在app中添加设备  
+![添加设备](https://github.com/blinker-iot/blinker-doc/blob/master/img/blinker-adddevice.gif)
 
 
 # 3.下载blinker Arduino库，并上传例程
@@ -33,14 +31,7 @@ ios版审核中，很快上线，敬请期待
 将下载好的blinker库解压到 **我的电脑>文档>Arduino>libraries** 文件夹中  
    
 通过**文件菜单>示例>Blinker>Blinker_Button>Button_BLE**打开例程**Button_BLE**  
-
-将程序开头的宏修改为之前APP中显示的**数据键名**，例如“btn-clz”  
-
-
-
-
-
-在app上，解锁布局后，点击按键，即可看到生成的键值  
-
 编译并上传程序到Arduino UNO中  
-现在点击app中的按键，即可控制Arduino上的LED灯开关了  
+
+# 恭喜！一切就绪  
+在APP中点击刚才你添加的设备，即可进入控制界面，点点按钮就可以控制Arduino上的LED灯开关啦  
