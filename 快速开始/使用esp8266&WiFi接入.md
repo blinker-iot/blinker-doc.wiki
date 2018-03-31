@@ -8,7 +8,7 @@ WiFiduino 或 esp8266开发板
 安装方法可见：https://www.arduino.cn/thread-75969-1-1.html  
 
 **下载并安装blinker APP**  
-android下载链接：https://github.com/blinker-iot/app-release
+[android版下载](https://github.com/blinker-iot/app-release)  
 ios版审核中，很快上线，敬请期待  
   
   
