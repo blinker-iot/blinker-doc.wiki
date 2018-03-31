@@ -1,4 +1,6 @@
-# 1.准备工作
+# 使用Arduino&蓝牙接入
+
+## 1.准备工作
 ### 硬件准备  
 Arduino UNO + ble蓝牙串口模块  
 推荐以下蓝牙模块：  
@@ -21,11 +23,11 @@ AT09 （默认波特率9600）
 [android下载](https://github.com/blinker-iot/app-release)  
 ios版审核中，很快上线，敬请期待  
 
-# 2.在app中添加设备  
+## 2.在app中添加设备  
 ![添加设备](https://github.com/blinker-iot/blinker-doc/blob/master/img/blinker-adddevice.gif)
 
 
-# 3.下载blinker Arduino库，并上传例程
+## 3.下载blinker Arduino库，并上传例程
 [点击下载](https://github.com/blinker-iot/blinker-library/archive/master.zip)
   
 将下载好的blinker库解压到 **我的电脑>文档>Arduino>libraries** 文件夹中  
@@ -33,5 +35,12 @@ ios版审核中，很快上线，敬请期待
 通过**文件菜单>示例>Blinker>Blinker_Button>Button_BLE**打开例程**Button_BLE**  
 编译并上传程序到Arduino UNO中  
 
-# 恭喜！一切就绪  
+**注意** 如果你使用的蓝牙模块波特率不是9600，可以使用如下语句初始化蓝牙模块：  
+```
+Blinker.begin(); // 默认设置: 数字IO 2(RX) 3(TX), 波特率 9600 bps  
+Blinker.begin(4, 5); // 设置数字IO 4(RX) 5(TX), 默认波特率 9600 bps  
+Blinker.begin(4, 5, 115200); // 设置数字IO 4(RX) 5(TX) 及波特率 115200 bps  
+```
+
+## 恭喜！一切就绪  
 在APP中点击刚才你添加的设备，即可进入控制界面，点点按钮就可以控制Arduino上的LED灯开关啦  
