@@ -6,7 +6,8 @@ ios、android都支持，本地、远程都支持，蓝牙、WiFi都支持
   
 Blinker官方网站：https://blinker-iot.com  
 github：https://github.com/blinker-iot  
-QQ群：301438087
+QQ群：301438087  
+社区支持：https://www.arduino.cn/forum-132-1.html  
 
 # 快速开始  
 blinker当前接入方式有二：**蓝牙** 和 **WiFi**，理论上只要是支持蓝牙或者WiFi的设备，都可以使用blinker连接  
