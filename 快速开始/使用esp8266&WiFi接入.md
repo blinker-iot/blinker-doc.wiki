@@ -1,4 +1,5 @@
-# 1.准备工作
+# 使用esp8266&WiFi接入
+## 1.准备工作
 ### 硬件准备  
 WiFiduino 或 esp8266开发板  
 可淘宝搜索 WiFiduino 自行购买  
@@ -7,11 +8,11 @@ WiFiduino 或 esp8266开发板
 安装方法可见：https://www.arduino.cn/thread-75969-1-1.html  
 
 **下载并安装blinker APP**  
-android下载链接：https://github.com/blinker-iot/app-release
+[android版下载](https://github.com/blinker-iot/app-release)  
 ios版审核中，很快上线，敬请期待  
   
   
-# 2.下载blinker Arduino库，并上传例程  
+## 2.下载blinker Arduino库，并上传例程  
 [点击下载](https://github.com/blinker-iot/blinker-library/archive/master.zip)
   
 将下载好的blinker库解压到 **我的电脑>文档>Arduino>libraries** 文件夹中  
@@ -25,14 +26,16 @@ char pswd[] = "123456789"; //你的WiFi密码
 如果看到输出“Connected”和IP地址，说明WiFiduino已成功连接到WiFi  
   
   
-# 3.在app中添加设备，并布局界面  
-添加设备  
-
-布局界面  
-
-在app上，解锁布局后，点击按键，即可看到生成的键值  
-
-
-
-
-现在点击app中的按键，即可控制WiFIduino上的LED灯开关了  
+## 3.在app中添加设备  
+![添加设备](https://github.com/blinker-iot/blinker-doc/blob/master/img/blinker-adddevice-8266.gif)  
+如搜索结果未看到你的设备，请多等几秒  
+ 
+## 恭喜！一切就绪  
+在APP中点击刚才你添加的设备，即可进入控制界面，点点按钮就可以控制Arduino上的LED灯开关  
+另一个按钮也点下试试，放心，你的手机不会爆炸~  
+<br />
+<br />
+  
+***
+## 想制作与众不同的物联网设备？  
+了解下 [自定义界面](https://github.com/blinker-iot/blinker-doc/wiki/自定义界面) 和 [blinker库](https://github.com/blinker-iot/blinker-library) 吧  
