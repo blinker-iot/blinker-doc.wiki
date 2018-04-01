@@ -33,3 +33,7 @@ blinker当前接入方式有二：**蓝牙** 和 **WiFi**，理论上只要是�
 # FAQ  
 1.什么硬件可以连接blinker？  
 [硬件支持情况](https://github.com/blinker-iot/blinker-doc/wiki/硬件支持情况)  
+2.是否可以远程控制设备？  
+blinker具备远程控制能力，但目前我们对DIY用户只开放了局域网或蓝牙控制的权限  
+3.是否支持IOS？  
+支持，IOS APP审核中，很快会上线  
