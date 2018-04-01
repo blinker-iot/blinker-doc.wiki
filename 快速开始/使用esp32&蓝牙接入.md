@@ -1,0 +1,37 @@
+# 使用esp326&蓝牙接入
+## 1.准备工作
+### 硬件准备  
+WiFiduino32 或 esp32开发板  
+可淘宝搜索 WiFiduino32 自行购买  
+### 软件准备  
+**Arduino IDE需安装好esp32扩展**  
+[Arduino IDE下载](https://www.arduino.cn/thread-5838-1-1.html)
+[esp32扩展安装方法](https://github.com/espressif/arduino-esp32)
+
+**下载并安装blinker APP**  
+[android版下载](https://github.com/blinker-iot/app-release)  
+ios版审核中，很快上线，敬请期待  
+  
+  
+## 2.下载blinker Arduino库，并上传例程  
+[点击下载](https://github.com/blinker-iot/blinker-library/archive/master.zip)
+  
+将下载好的blinker库解压到 **我的电脑>文档>Arduino>libraries** 文件夹中  
+打开Arduino IDE，通过 **文件>示例>Blinker>Blinker_Button>Button_BLE** 打开例程Button_BLE 
+
+编译并下载程序到WiFiduino32，打开串口调试器  
+  
+  
+## 3.在app中添加设备  
+![添加设备](https://github.com/blinker-iot/blinker-doc/blob/master/img/blinker-adddevice.gif)  
+如搜索结果未看到你的设备，请多等几秒  
+ 
+## 恭喜！一切就绪  
+在APP中点击刚才你添加的设备，即可进入控制界面，点点按钮就可以控制Arduino上的LED灯开关  
+另一个按钮也点下试试，放心，你的手机不会爆炸~  
+<br />
+<br />
+  
+***
+## 想制作与众不同的物联网设备？  
+了解下 [自定义界面](https://github.com/blinker-iot/blinker-doc/wiki/自定义界面) 和 [blinker库](https://github.com/blinker-iot/blinker-library) 吧  
