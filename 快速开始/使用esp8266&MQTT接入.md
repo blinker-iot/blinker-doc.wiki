@@ -26,7 +26,7 @@ ios版审核中，很快上线，敬请期待
 打开Arduino IDE，通过 **文件>示例>Blinker>Blinker_Button>Button_WiFi** 打开例程Button_WiFi  
 再程序中找到保存WiFi名称和密码的变量，填入你要连接的WiFi名和密码，如：  
 ```
-char auth[] = "<Your MQTT Secret Key>";//Secret Key
+char auth[] = "th1unahep3cl95lz01fxgu4x"; //上一步中在app中获取到的SecretKey
 char ssid[] = "abcdefg"; //你的WiFi热点名称
 char pswd[] = "123456789"; //你的WiFi密码
 ```
