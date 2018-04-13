@@ -30,7 +30,8 @@ ios版审核中，很快上线，敬请期待
 ## 3.下载blinker Arduino库，并上传例程
 [点击下载](https://github.com/blinker-iot/blinker-library/archive/master.zip)
   
-将下载好的blinker库解压到 **我的电脑>文档>Arduino>libraries** 文件夹中  
+**Windows：**将下载好的blinker库解压到 **我的电脑>文档>Arduino>libraries** 文件夹中  
+**Mac OS：**将下载好的blinker库解压到 **文稿>Arduino>libraries** 文件夹中  
    
 通过**文件菜单>示例>Blinker>Blinker_Button>Button_BLE**打开例程**Button_BLE**  
 编译并上传程序到Arduino UNO中  
