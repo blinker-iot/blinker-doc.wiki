@@ -27,6 +27,7 @@ blinker当前接入方式有二：**蓝牙** 和 **WiFi**，理论上只要是�
 [树莓派&蓝牙](https://github.com/blinker-iot/blinker-doc/wiki/使用树莓派&蓝牙接入)  
 <br />  
 # 开发指南  
+[Blinker Arduino 库使用手册](https://github.com/blinker-iot/blinker-doc/wiki/Blinker-Arduino-%E5%BA%93%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C)  
 [自定义界面](https://github.com/blinker-iot/blinker-doc/wiki/自定义界面)  
 [组件指令介绍](https://github.com/blinker-iot/blinker-doc/wiki/组件指令)  
 [其他WiFi设备接入](https://github.com/blinker-iot/blinker-doc/wiki/其他WiFi设备接入)  
