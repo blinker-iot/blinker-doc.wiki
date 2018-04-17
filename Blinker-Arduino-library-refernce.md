@@ -200,9 +200,9 @@ String result_LAT = Blinker.gps(LAT);
 ### Blinker.rgb()
 Return the latest update of **RGB** value from app
 ```
-uint8_t result_R = Blinker.rgb(R);  
-uint8_t result_G = Blinker.rgb(G);  
-uint8_t result_B = Blinker.rgb(B);
+uint8_t result_R = Blinker.rgb("RGBKEY", R);  
+uint8_t result_G = Blinker.rgb("RGBKEY", G);  
+uint8_t result_B = Blinker.rgb("RGBKEY", B);
 ```
 ### Blinker.vibrate()
 Send vibrate commond to Blinker, default vibration time is 500 milliseconds
