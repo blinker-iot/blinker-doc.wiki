@@ -33,6 +33,14 @@ blinker当前接入方式有二：**蓝牙** 和 **WiFi**，理论上只要是�
 [其他WiFi设备接入](https://github.com/blinker-iot/blinker-doc/wiki/其他WiFi设备接入)  
 [其他蓝牙设备接入](https://github.com/blinker-iot/blinker-doc/wiki/其他蓝牙设备接入)  
 <br /> 
+# 项目示例  
+温湿度检测仪
+无线遥控小车
+环境数据检测仪
+自动浇水装置
+其他
+
+<br /> 
 # FAQ  
 1.什么硬件可以连接blinker？  
 [硬件支持情况](https://github.com/blinker-iot/blinker-doc/wiki/硬件支持情况)  
