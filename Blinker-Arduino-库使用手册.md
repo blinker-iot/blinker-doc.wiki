@@ -144,7 +144,7 @@ Blinker.wInit("RGBName", W_RGB);//键词, 类型
 >W_SLIDER 滑动条  
 >W_TOGGLE 开关  
 >W_RGB RGB调色板  
->以下四种组件数量限制为 16个/种
+>以上四种组件数量限制为 16个/种
 
 ### Blinker.button() 
 读取开关/按键数据, 按下(Pressed)时返回true, 松开(Released)时返回false
