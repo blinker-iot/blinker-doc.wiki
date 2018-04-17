@@ -134,16 +134,19 @@ Blinker.print("temp", 30.2, "°C");
 
 ## App Widgets
 ### Blinker.wInit()
-Init widget, **Button** **Slider** and **Toggle** widget recommended to initialize before use.
+Init widget, **Button** **Slider** **Toggle** and **RGB** widget recommended to initialize before use.
 ```
 Blinker.wInit("ButtonName", W_BUTTON);  
 Blinker.wInit("SliderName", W_SLIDER);  
-Blinker.wInit("ToggleName", W_TOGGLE);//keyName, type  
+Blinker.wInit("ToggleName", W_TOGGLE);  
+Blinker.wInit("ToggleName", W_RGB);//keyName, type  
 ```
 >type:  
 >W_BUTTON Button  
 >W_SLIDER Slider  
 >W_TOGGLE toggle  
+>W_RGB RGB palette  
+>The number is limit to 16 per widgets.
 
 ### Blinker.button() 
 Device receives an update of **Button** state from app, return true when **Pressed**, return false when **Released**.
