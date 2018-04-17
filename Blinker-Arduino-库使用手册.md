@@ -132,16 +132,19 @@ Blinker.print("temp", 30.2, "°C");
 
 ## App Widgets
 ### Blinker.wInit()
-组件初始化, 建议在使用前初始化 **Button** 、**Slider**及 **Toggle**
+组件初始化, 建议在使用前初始化 **Button** 、**Slider** 、 **Toggle** 及 **RGB**
 ```
 Blinker.wInit("ButtonName", W_BUTTON);  
 Blinker.wInit("SliderName", W_SLIDER);  
-Blinker.wInit("ToggleName", W_TOGGLE);//键词, 类型  
+Blinker.wInit("ToggleName", W_TOGGLE);  
+Blinker.wInit("RGBName", W_RGB);//键词, 类型  
 ```
 >类型:  
 >W_BUTTON 按键  
 >W_SLIDER 滑动条  
 >W_TOGGLE 开关  
+>W_RGB RGB调色板  
+>以下四种组件数量限制为 16个/种
 
 ### Blinker.button() 
 读取开关/按键数据, 按下(Pressed)时返回true, 松开(Released)时返回false
@@ -195,9 +198,9 @@ String result_LAT = Blinker.gps(LAT);
 ### Blinker.rgb()
 读取 **RGB** 数据
 ```
-uint8_t result_R = Blinker.rgb(R);
-uint8_t result_G = Blinker.rgb(G);
-uint8_t result_B = Blinker.rgb(B);
+uint8_t result_R = Blinker.rgb("RGBKEY", R);
+uint8_t result_G = Blinker.rgb("RGBKEY", G);
+uint8_t result_B = Blinker.rgb("RGBKEY", B);
 ```
 ### Blinker.vibrate()
 发送手机振动指令, 震动时间, 单位ms 毫秒, 数值范围0-1000, 默认为500
