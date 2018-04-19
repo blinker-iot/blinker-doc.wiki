@@ -44,11 +44,19 @@ void setup() {
 ```  
   
 >串口蓝牙模块:  
->**Blinker.begin()** 将使用默认设置配置 Serial   
+>**Blinker.begin()** 将使用默认设置配置 Serial(默认使用软串口)   
 >  
 >Blinker.begin();// 默认设置: 数字IO 2(RX) 3(TX), 波特率 9600 bps  
 >Blinker.begin(4, 5);// 设置数字IO 4(RX) 5(TX), 默认波特率 9600 bps  
 >Blinker.begin(4, 5, 115200);// 设置数字IO 4(RX) 5(TX) 及波特率 115200 bps  
+>  
+>若配置时Blinker.begin(0, 1);  
+>0 1对应硬串口的RX TX, 库会默认使用硬串口与BLE模块进行通信
+>Blinker.begin(15, 14);//Arduino MEGA中如15, 14对应硬串口Serial3  
+>  
+>注意使用软串口时:  
+>使用Arduino MEGA时以下IO可以设置为RX: 10, 11, 12, 13, 50, 51, 52, 53, 62, 63, 64, 65, 66, 67, 68, 69  
+>使用Arduino Leonardo时以下IO可以设置为RX: 8, 9, 10, 11, 14, 15, 16  
   
 WiFi:
 ```
