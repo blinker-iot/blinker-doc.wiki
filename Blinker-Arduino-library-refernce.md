@@ -43,11 +43,19 @@ void setup() {
 ```  
 
 >SerialBLE Modules:  
->**Blinker.begin()** will config Serial with default settings.  
+>**Blinker.begin()** will config Serial with default settings(use SoftwareSerial).  
 >  
 >Blinker.begin();// default settings digital pins 2(RX) 3(TX) and baudrate 9600 bps  
 >Blinker.begin(4, 5);// config digital pins 4(RX) 5(TX) with default baudrate 9600 bps  
 >Blinker.begin(4, 5, 115200);// config digital pins 4(RX) 5(TX) and baudrate 115200 bps  
+>  
+>if config Blinker.begin(0, 1);  
+>0 1 matchs HardwareSerial RX TX, Blinker will usr HardwareSerial to communicate with BLE module  
+>Blinker.begin(15, 14);//Arduino MEGA 15, 14 is Serial3  
+>  
+>Warnning:  
+>Arduino MEGA these IO can set as RX pin: 10, 11, 12, 13, 50, 51, 52, 53, 62, 63, 64, 65, 66, 67, 68, 69  
+>Arduino Leonardo these IO can set as RX pin: 8, 9, 10, 11, 14, 15, 16  
   
 WiFi:
 ```
