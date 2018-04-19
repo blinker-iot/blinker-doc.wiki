@@ -50,7 +50,7 @@ void setup() {
 >Blinker.begin(4, 5, 115200);// config digital pins 4(RX) 5(TX) and baudrate 115200 bps  
 >  
 >if config Blinker.begin(0, 1);  
->0 1 matchs HardwareSerial RX TX, Blinker will usr HardwareSerial to communicate with BLE module  
+>0 1 is HardwareSerial RX TX, Blinker will use HardwareSerial to communicate with BLE module  
 >Blinker.begin(15, 14);//Arduino MEGA 15, 14 is Serial3  
 >  
 >Warnning:  
