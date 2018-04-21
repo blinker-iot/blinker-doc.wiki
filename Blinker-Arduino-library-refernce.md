@@ -139,6 +139,14 @@ Blinker.print("temp", 30.2, "°C");
 >Json data can display in the Blinker TEXT widget  
 
 `*max send data bytes is 128bytes`
+```
+*max send data bytes is 128bytes  
+*when use MQTT, print interval need more than 1s   
+eg:  
+Blinker.print("hello");  
+Blinker.delay(1000);  
+Blinker.print("world);  
+```
 
 ## App Widgets
 ### Blinker.wInit()
