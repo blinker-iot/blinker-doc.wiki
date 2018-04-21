@@ -136,7 +136,14 @@ Blinker.print("temp", 30.2, "°C");
 ```
 >发送的Json数据可以在 Blinker APP 的 TEXT 组件中显示  
 
-`*发送数据最大为 128 字节`
+```
+*发送数据最大为 128 字节  
+*MQTT方式接入时, print需间隔1s以上  
+例:  
+Blinker.print("hello");  
+Blinker.delay(1000);  
+Blinker.print("world);  
+```
 
 ## App Widgets
 ### Blinker.wInit()
