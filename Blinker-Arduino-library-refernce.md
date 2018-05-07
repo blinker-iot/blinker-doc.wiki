@@ -148,6 +148,18 @@ Blinker.delay(1000);
 Blinker.print("world);  
 ```
 
+### Blinker.notify()
+when use **notify** . Sending data begins with exclamation point, will send notification to app,  otherwise Json data will be sent to app.  
+
+send notify
+```
+Blinker.notify("!notify");
+```
+send Json data, eg: {"notice":"notify"}
+```
+Blinker.notify("notify");
+```
+
 ## App Widgets
 ### Blinker.wInit()
 Init widget, **Button** **Slider** **Toggle** and **RGB** widget recommended to initialize before use.
