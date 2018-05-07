@@ -145,6 +145,18 @@ Blinker.delay(1000);
 Blinker.print("world);  
 ```
 
+#### Blinker.notify()
+使用 **notify** 时, 发送数据以感叹号开始, 将会发送消息通知到app, 否则将会发送Json数据到app  
+
+发送通知
+```
+Blinker.notify("!notify");
+```
+发送Json数据, 如 {"notice":"notify"}
+```
+Blinker.notify("notify");
+```
+
 ## App Widgets
 ### Blinker.wInit()
 组件初始化, 建议在使用前初始化 **Button** 、**Slider** 、 **Toggle** 及 **RGB**
