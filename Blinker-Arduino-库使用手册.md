@@ -145,7 +145,7 @@ Blinker.delay(1000);
 Blinker.print("world);  
 ```
 
-#### Blinker.notify()
+### Blinker.notify()
 使用 **notify** 时, 发送数据以感叹号开始, 将会发送消息通知到app, 否则将会发送Json数据到app  
 
 发送通知
