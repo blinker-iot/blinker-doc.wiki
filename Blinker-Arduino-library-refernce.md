@@ -146,7 +146,19 @@ eg:
 Blinker.print("hello");  
 Blinker.delay(1000);  
 Blinker.print("world);  
+```  
+
+### Blinker.beginFormat() && Blinker.endFormat()
+when use **beginFormat** , each data you **print** will format as Json data and save in send buffer. The buffer will send when use **endFormat**.
 ```
+Blinker.beginFormat();  
+Blinker.print("Hello","Blinker");
+Blinker.print("start","end");
+Blinker.print("number",123);
+Blinker.endFormat();
+```
+>when endFormat, will send Json data {"Hello":"Blinker","start":"end","number":123}  
+
 
 ### Blinker.notify()
 when use **notify** . Sending data begins with exclamation point, will send notification to app,  otherwise Json data will be sent to app.  
@@ -158,7 +170,7 @@ Blinker.notify("!notify");
 send Json data, eg: {"notice":"notify"}
 ```
 Blinker.notify("notify");
-```
+```  
 
 ## App Widgets
 ### Blinker.wInit()
