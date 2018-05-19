@@ -143,7 +143,19 @@ Blinker.print("temp", 30.2, "°C");
 Blinker.print("hello");  
 Blinker.delay(1000);  
 Blinker.print("world);  
+```  
+
+### Blinker.beginFormat() && Blinker.endFormat()
+当使用 **beginFormat** 时, **print** 发送出的数据都将以 Json 格式存入发送数据中。 这个发送数据将在使用 **endFormat** 时发送出去。
 ```
+Blinker.beginFormat();  
+Blinker.print("Hello","Blinker");
+Blinker.print("start","end");
+Blinker.print("number",123);
+Blinker.endFormat();
+```
+>使用 endFormat 后, 发送的 Json 数据: {"Hello":"Blinker","start":"end","number":123}  
+
 
 ### Blinker.notify()
 使用 **notify** 时, 发送数据以感叹号开始, 将会发送消息通知到app, 否则将会发送Json数据到app  
