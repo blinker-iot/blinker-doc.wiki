@@ -16,7 +16,7 @@ Blinker node.js library for hardware. Works with Raspberry Pi, Banana Pi, linux.
   
 # 准备工作
 开始使用前你需要做好如下准备:
-* [Node.js v8.x](https://github.com/nodesource/distributions) or newer  
+* [Node.js](https://github.com/nodesource/distributions) v8.x or newer  
 [Install Node.js on Raspberry Pi](https://www.w3schools.com/nodejs/nodejs_raspberrypi.asp)  
 
 * Install the [ws](https://github.com/websockets/ws)  
