@@ -24,3 +24,6 @@ Blinker node.js library for hardware. Works with Raspberry Pi, Banana Pi, linux.
 
 * Install the [node-mdns-js](https://github.com/mdns-js/node-mdns-js)  
 `npm install mdns-js -g`   
+
+* Install the [blinker-js](https://github.com/blinker-iot/blinker-js)  
+Download then `npm link`  
