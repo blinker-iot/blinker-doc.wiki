@@ -1,0 +1,25 @@
+# blinker-js
+Blinker node.js library for hardware. Works with Raspberry Pi, Banana Pi, linux.  
+
+# What's Blinker
+[Blinker](https://blinker-iot.com/) is a platform with iOS and Android apps to control embedded hardware like Arduino. You can easily build graphic interfaces for all your projects by simply dragging and dropping widgets.  
+  
+# Currently supported hardware
+* Raspberry Pi boards
+* Banana Pi boards  
+* Linux boards
+  
+# Connection types
+* Bluetooth Smart (BLE 4.0)  
+* WiFi  
+* MQTT  
+  
+# Prerequisites
+You should have the following ready before beginning with hardware:
+* [Node.js v8.x](https://github.com/nodesource/distributions) or newer  
+
+* Install the [ws](https://github.com/websockets/ws)  
+`npm install ws -g`  
+
+* Install the [node-mdns-js](https://github.com/mdns-js/node-mdns-js)  
+`npm install mdns-js -g`   
