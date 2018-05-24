@@ -25,5 +25,8 @@ You should have the following ready before beginning with hardware:
 * Install the [node-mdns-js](https://github.com/mdns-js/node-mdns-js)  
 `npm install mdns-js -g`   
 
+* Install the [MQTT.js](https://github.com/mqttjs/MQTT.js)  
+`npm install mqtt -g`   
+
 * Install the [blinker-js](https://github.com/blinker-iot/blinker-js)  
 Download then `npm link`  
