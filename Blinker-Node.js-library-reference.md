@@ -190,7 +190,15 @@ Blinker.wInit("ToggleName", W_TOGGLE)//keyName, type
 Device receives an update of **Button** state from app, return true when **Pressed**, return false when **Released**.
 ```
 Blinker.button('ButtonKey', function(msg) {
-    console.log('Button pressed! ', msg);
+    if (msg == 'tap') {
+        console.log('Button tap!');
+    }
+    else if (msg == 'press') {
+        console.log('Button pressed!');
+    }
+    else if (msg == 'pressup') {
+        console.log('Button release!');
+    }
 });
 ```  
 ### Blinker.slider()
@@ -212,6 +220,8 @@ Return the latest update of **Joystick** value from app
 ```
 Blinker.joystick(function(msg) {
     console.log('Joystick read! ', msg);
+    console.log('X read! ', msg[0].toString());
+    console.log('Y read! ', msg[1].toString());
 });
 ```
 ### Blinker.ahrs()
@@ -237,8 +247,8 @@ Return the latest update of **GPS** value from app
 ```
 Blinker.gps(function(msg) {
     console.log('GPS read! ', msg);
-    console.log('LAT read! ', msg[0].toString());
-    console.log('LANG read! ', msg[1].toString());
+    console.log('LANG read! ', msg[0].toString());
+    console.log('LAT read! ', msg[1].toString());
 });
 ```
 > LONG for longitude  
