@@ -281,3 +281,10 @@ After enabled debug, you can use **BLINKER_LOG()** to debug output:
 Blinker.log("detail message 1")  
 Blinker.log("detail message 1", " 2")  
 ```
+
+  
+# Thanks
+[ws](https://github.com/websockets/ws) - for Blinker to build up a websocket server  
+[node-mdns-js](https://github.com/mdns-js/node-mdns-js) - for Blinker to build up a mDNS service  
+[MQTT.js](https://github.com/mqttjs/MQTT.js) - for Blinker to build up a MQTT Client  
+[bluez](http://www.bluez.org/) - for Blinker to build up a BLE service  
