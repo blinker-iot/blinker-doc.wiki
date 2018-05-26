@@ -38,6 +38,9 @@ Blinker python library for hardware. Works with Raspberry Pi, Banana Pi, linux.
 * Install the [PyGobject](https://pygobject.readthedocs.io/en/latest/)  
 `pip3 install pygobject`  
 
+* Install the [blinker-py](https://github.com/blinker-iot/blinker-py)  
+`pip3 install git+https://github.com/blinker-iot/blinker-py.git`  
+
   
 # Blinker接口函数
 ## 设备配置
