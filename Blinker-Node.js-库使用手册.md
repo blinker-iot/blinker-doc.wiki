@@ -48,6 +48,7 @@ const Blinker = new blinker('BLINKER_BLE');
 
 Blinker.begin();
 ```  
+> Node.js暂不支持BLE  
   
 <!-- >串口蓝牙模块:  
 >**Blinker.begin()** 将使用默认设置配置 SoftWareSerial   
