@@ -47,6 +47,7 @@ const Blinker = new blinker('BLINKER_BLE');
 
 Blinker.begin();
 ```  
+> Node.js BLE support need to do  
 
 <!-- >SerialBLE Modules:  
 >**Blinker.begin()** will config SoftWareSerial with default settings.  
