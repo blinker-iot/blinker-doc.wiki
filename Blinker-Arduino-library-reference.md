@@ -250,6 +250,58 @@ Send vibrate commond to Blinker, default vibration time is 500 milliseconds
 Blinker.vibrate();
 Blinker.vibrate(255);  
 ```
+## NTP time  
+> NTP now just support WiFi/MQTT  
+### Blinker.setTimezone()  
+Set time zone, eg: Beijing +8:00  
+```
+Blinker.setTimezone(8.0);
+```
+### Blinker.time()
+Return ntp time
+```
+uint32 times = Blinker.time();
+```
+### Blinker.second()
+Return time, seconds after the minute, successed: 0-59, failed: -1
+```
+int8_t sec = Blinker.second();
+```
+### Blinker.minute()
+Return time, minutes after the hour, successed: 0-59, failed: -1
+```
+int8_t min = Blinker.minute();
+```
+### Blinker.hour()
+Return time, hours since midnight, successed: 0-23, failed: -1
+```
+int8_t hour = Blinker.hour();
+```
+### Blinker.wday()
+Return time, days since Sunday, successed: 0-6, failed: -1
+```
+int8_t wday = Blinker.wday();
+```
+### Blinker.mday()
+Return time, day of the month, successed: 1-31, failed: -1
+```
+int8_t mday = Blinker.mday();
+```
+### Blinker.yday()
+Return time, days since January 1, successed: 0-365, failed: -1
+```
+int16_t yday = Blinker.yday();
+```
+### Blinker.month()
+Return time, months since January, successed: 0-11, failed: -1
+```
+int8_t month = Blinker.month();
+```
+### Blinker.year()
+Return time, which year is now, successed: 201x, failed: -1
+```
+int16_t year = Blinker.year();
+```
 ## Delay
 ### Blinker.delay()
 This function can process incoming commands and perform of Blinker connection when delay
