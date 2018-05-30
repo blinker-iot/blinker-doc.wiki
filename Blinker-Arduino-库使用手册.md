@@ -270,7 +270,7 @@ int8_t sec = Blinker.second();
 int8_t min = Blinker.minute();
 ```
 ### Blinker.hour()
-获取当前时间小时数, 单位为分(h), 获取成功时值: 0-23, 获取失败时值: -1
+获取当前时间小时数, 单位为小时(h), 获取成功时值: 0-23, 获取失败时值: -1
 ```
 int8_t hour = Blinker.hour();
 ```
