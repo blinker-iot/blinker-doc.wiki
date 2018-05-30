@@ -247,6 +247,58 @@ uint8_t result_B = Blinker.rgb("RGBKEY", B);
 Blinker.vibrate();
 Blinker.vibrate(255);  
 ```
+## NTP time  
+> NTP 目前仅试用于WiFi/MQTT接入  
+### Blinker.setTimezone()  
+设置时区, 如: 北京时间为+8:00  
+```
+Blinker.setTimezone(8.0);
+```
+### Blinker.time()
+获取当前ntp时间, 单位为秒(s)
+```
+uint32 times = Blinker.time();
+```
+### Blinker.second()
+获取当前时间秒数, 单位为秒(s), 获取成功时值: 0-59, 获取失败时值: -1
+```
+int8_t sec = Blinker.second();
+```
+### Blinker.minute()
+获取当前时间分钟数, 单位为分(m), 获取成功时值: 0-59, 获取失败时值: -1
+```
+int8_t min = Blinker.minute();
+```
+### Blinker.hour()
+获取当前时间小时数, 单位为分(h), 获取成功时值: 0-23, 获取失败时值: -1
+```
+int8_t hour = Blinker.hour();
+```
+### Blinker.wday()
+获取当前时间为当周的日期, 单位为天(d), 获取成功时值: 0-6(依次为周日/一/二/三/四/五/六), 获取失败时值: -1
+```
+int8_t wday = Blinker.wday();
+```
+### Blinker.mday()
+获取当前时间为当月第几天, 单位为天(d), 获取成功时值: 1-31, 获取失败时值: -1
+```
+int8_t mday = Blinker.mday();
+```
+### Blinker.yday()
+获取当前时间为当年第几天, 单位为天(d), 获取成功时值: 0-365, 获取失败时值: -1
+```
+int16_t yday = Blinker.yday();
+```
+### Blinker.month()
+获取当前时间为当年第几月, 单位为月(mon), 获取成功时值: 0-11, 获取失败时值: -1
+```
+int8_t month = Blinker.month();
+```
+### Blinker.year()
+获取当前时间对应年, 单位为年(y), 获取成功时值: 201x, 获取失败时值: -1
+```
+int16_t year = Blinker.year();
+```
 ## 设备延时
 ### Blinker.delay()
 延时函数, 在延时过程中仍保持设备间连接及数据接收处理
