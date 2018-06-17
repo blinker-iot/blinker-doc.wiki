@@ -323,7 +323,7 @@ Serial.begin(115200);
 #define BLINKER_PRINTER Serial
 #define BLINKER_DEBUG_ALL  //add this behind
 ```
-### SMS短信
+## SMS短信
 设备通过MQTT接入时可以使用 **Blinker.sms()** 默认向该设备所属用户注册对应的手机发送一条短信.
 ```
 Blinker.sms("Hello blinker! Button pressed!");
