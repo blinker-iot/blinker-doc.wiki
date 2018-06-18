@@ -288,12 +288,12 @@ Return time, day of the month, successed: 1-31, failed: -1
 int8_t mday = Blinker.mday();
 ```
 ### Blinker.yday()
-Return time, days since January 1, successed: 0-365, failed: -1
+Return time, days since January 1, successed: 1-366, failed: -1
 ```
 int16_t yday = Blinker.yday();
 ```
 ### Blinker.month()
-Return time, months since January, successed: 0-11, failed: -1
+Return time, months since January, successed: 1-12, failed: -1
 ```
 int8_t month = Blinker.month();
 ```
