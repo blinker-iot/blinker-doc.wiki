@@ -285,12 +285,12 @@ int8_t wday = Blinker.wday();
 int8_t mday = Blinker.mday();
 ```
 ### Blinker.yday()
-获取当前时间为当年第几天, 单位为天(d), 获取成功时值: 0-365, 获取失败时值: -1
+获取当前时间为当年第几天, 单位为天(d), 获取成功时值: 1-366, 获取失败时值: -1
 ```
 int16_t yday = Blinker.yday();
 ```
 ### Blinker.month()
-获取当前时间为当年第几月, 单位为月(mon), 获取成功时值: 0-11, 获取失败时值: -1
+获取当前时间为当年第几月, 单位为月(mon), 获取成功时值: 1-12, 获取失败时值: -1
 ```
 int8_t month = Blinker.month();
 ```
