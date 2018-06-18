@@ -334,7 +334,7 @@ Blinker.sms("Hello blinker! Button pressed!");
 后期将增加功能，付费用户可以在app端设置10个短信接收手机号, 对其中一个手机号发送一条信息
 ```
 char phone[] = "18712345678";
-Blinker.sms(phone, "Hello blinker! Button pressed!");
+Blinker.sms("Hello blinker! Button pressed!", phone);
 ```
 
 >**注意**  
