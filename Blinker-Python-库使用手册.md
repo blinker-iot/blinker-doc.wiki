@@ -325,6 +325,20 @@ Blinker.setMode(BLINKER_WIFI)
 Blinker.debugLevel(BLINKER_DEBUG_ALL)
 Blinker.begin()
 ```
+## SMS短信
+设备通过MQTT接入时可以使用 **Blinker.sms()** 默认向该设备所属用户注册对应的手机发送一条短信.
+```
+Blinker.sms("Hello blinker!")
+```
+>注: 每个用户短信使用限制为 10条/天/人, 20字/条  
+>目前diy用户只能向设备所属用户注册对应的手机发送短信  
+  
+后期将增加功能，付费用户可以在app端设置10个短信接收手机号, 对其中一个手机号发送一条信息
+```
+phone = "18712345678"
+Blinker.sms("Hello blinker!", phone)
+```
+
 ## LOG
 开启调试输出 (Debug) 后可以使用 **BLINKER_LOG()** 打印输出调试信息:
 ```
