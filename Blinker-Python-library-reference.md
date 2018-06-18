@@ -258,6 +258,54 @@ Send vibrate commond to Blinker, default vibration time is 500 milliseconds
 Blinker.vibrate()  
 Blinker.vibrate(255)
 ```
+## NTP time  
+> NTP now just support WiFi/MQTT  
+
+### Blinker.time()
+Return ntp time
+```
+times = Blinker.time()
+```
+### Blinker.second()
+Return time, seconds after the minute, successed: 0-59
+```
+sec = Blinker.second()
+```
+### Blinker.minute()
+Return time, minutes after the hour, successed: 0-59
+```
+min = Blinker.minute()
+```
+### Blinker.hour()
+Return time, hours since midnight, successed: 0-23
+```
+hour = Blinker.hour()
+```
+### Blinker.wday()
+Return time, days since Sunday, successed: 0-6
+```
+wday = Blinker.wday()
+```
+### Blinker.mday()
+Return time, day of the month, successed: 1-31
+```
+mday = Blinker.mday()
+```
+### Blinker.yday()
+Return time, days since January 1, successed: 1-366
+```
+yday = Blinker.yday()
+```
+### Blinker.month()
+Return time, months since January, successed: 1-12
+```
+month = Blinker.month()
+```
+### Blinker.year()
+Return time, which year is now, successed: 201x
+```
+year = Blinker.year()
+```
 ## Delay
 ### Blinker.delay()
 This function can process incoming commands and perform of Blinker connection when delay
