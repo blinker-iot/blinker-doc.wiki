@@ -335,7 +335,7 @@ Blinker.sms("Hello blinker! Button pressed!");
 Will add functions. The paid users can set up 10 phone number on the app, user can send a message to one of them.
 ```
 char phone[] = "18712345678";
-Blinker.sms(phone, "Hello blinker! Button pressed!");
+Blinker.sms("Hello blinker! Button pressed!", phone);
 ```
 
 >**Warning**  
