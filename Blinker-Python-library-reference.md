@@ -321,6 +321,28 @@ Blinker.setMode(BLINKER_WIFI)
 Blinker.debugLevel(BLINKER_DEBUG_ALL)  
 Blinker.begin()
 ```
+## SMS
+MQTT device can send a SMS to device owner phone with **Blinker.sms()** .
+```
+Blinker.sms("Hello blinker!")
+```
+>waring: limit is 10 text/day/owner, 20 word/text  
+>At present, DIY users can only send messages to thier own phone.  
+  
+Will add functions. The paid users can set up 10 phone number on the app, user can send a message to one of them.
+```
+phone = "18712345678"
+Blinker.sms("Hello blinker!", phone)
+```
+
+>**Warning**  
+>- 禁止发送互联网金融相关的所有内容，包括验证码、系统通知和营销推广短信  
+>- 系统通知类短信不支持营销内容  
+>- 禁止发送涉及：色情、赌博、毒品、党政、维权、众筹、慈善募捐、宗教、迷信、股票、移民、面试招聘、博彩、贷款、催款、信用卡提额、投资理财、中奖、抽奖、一元夺宝、一元秒杀、A货、整形、烟酒、交友、暴力、恐吓、皮草、返利、代开发票、代理注册、代办证件、加群、加QQ或者加微信、贩卖个人信息、运营商策反、流量营销等信息的短信  
+>- 营销推广短信除上述禁止内容外，另不支持：保险、房地产、教育、培训、游戏、美容、医疗、会所、酒吧、足浴、助考、商标注册、装修、建材、家私、会展、车展、房展等信息的短信  
+>- 如出现违法违规或者损害到相关他人权益的,平台将保留最终追究的权利！请各会员严格遵守规范要求，加强自身业务安全，健康发送短信  
+
+
 ## LOG
 After enabled debug, you can use **BLINKER_LOG()** to debug output:
 ```
