@@ -250,6 +250,33 @@ Send vibrate commond to Blinker, default vibration time is 500 milliseconds
 Blinker.vibrate();
 Blinker.vibrate(255);  
 ```
+### BUILTIN_SWITCH
+APP default widget **SWITCH** 
+#### Blinker.switchAvailable()
+Return true if get **SWITCH** control command
+```
+bool result = Blinker.switchAvailable();
+```
+#### Blinker.switchGet()
+Get **SWITCH** state, when state ON return true, when state OFF return false
+```
+bool state = Blinker.switchGet();
+```
+#### Blinker.switchUpdate()
+Update **SWITCH** state to app, user must return after performing the control action
+```
+Blinker.switchUpdate();
+```
+#### Blinker.switchOn()
+Set **SWITCH** state ON, wiil call **Blinker.switchAvailable()**
+```
+Blinker.switchOn();
+```
+### Blinker.switchOff()
+Set **SWITCH** state OFF, wiil call **Blinker.switchAvailable()**
+```
+Blinker.switchOff();
+```
 ## NTP time  
 > NTP now just support WiFi/MQTT  
 ### Blinker.setTimezone()  
