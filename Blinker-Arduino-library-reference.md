@@ -324,6 +324,72 @@ If you want debug output all detail :
 #define BLINKER_PRINTER Serial
 #define BLINKER_DEBUG_ALL  //add this behind
 ```
+## Bridge
+**Bridge** can be used for **MQTT** Device-to-Device communication(no app control).
+### Blinker.bridge()
+Fill in the **authKey** that requires the **Bridge** bridged communication device to establish the bridge function. If the bridge succeeds, it will return true. If the bridge fails, it will return false.
+```
+char bridgeKey[] = "Your MQTT Secret Key of bridge to device";
+
+bool state = Blinker.bridge(bridgeKey);
+```
+> The device that establishes bridge communication must belong to the same user's device, and one Diy device can establish bridge communication with up to 4 Diy devices.  
+
+### Blinker.bridgeAvailable()
+Check if there is any data received from the bridge device
+```
+char bridgeKey[] = "Your MQTT Secret Key of bridge to device";
+
+bool result = Blinker.bridgeAvailable(bridgeKey);
+```
+### Blinker.bridgeRead()
+This function to reads characters from Blinker into a string.
+```
+char bridgeKey[] = "Your MQTT Secret Key of bridge to device";
+
+String data = Blinker.bridgeRead(bridgeKey);
+```
+`*max read data bytes is 256bytes`
+### Blinker.bridgePrint()
+<!-- 发送数据
+```
+Blinker.print(data);
+``` -->
+Prints a Json data to Blinkrt app, eg: {text1:data}
+```
+char bridgeKey[] = "Your MQTT Secret Key of bridge to device";
+
+Blinker.bridgePrint(bridgeKey, text1, data);
+```  
+Prints a Json data with unit to Blinkrt app, eg: {"temp":"30.2 °C"}
+```
+char bridgeKey[] = "Your MQTT Secret Key of bridge to device";
+
+Blinker.bridgePrint(bridgeKey, "temp", 30.2, "°C");
+```
+<!-- >发送的Json数据可以在 Blinker APP 的 TEXT 组件中显示   -->
+
+```
+*max send data bytes is 128bytes  
+*when use MQTT, bridgePrint interval need more than 1min  
+例:  
+Blinker.bridgePrint(bridgeKey, "hello");  
+Blinker.delay(60000);  
+Blinker.bridgePrint(bridgeKey, "world);  
+```  
+
+### Blinker.bridgeBeginFormat()&&Blinker.bridgeEndFormat()
+when use beginFormat , each data you print will format as Json data and save in send buffer. The buffer will send when use endFormat.
+```
+Blinker.bridgeBeginFormat();  
+Blinker.bridgePrint(bridgeKey, "Hello","Blinker");
+Blinker.bridgePrint(bridgeKey,"start","end");
+Blinker.bridgePrint(bridgeKey, "number",123);
+Blinker.bridgeEndFormat();
+```
+>when endFormat, will send Json data: {"Hello":"Blinker","start":"end","number":123}  
+>*When accessing in MQTT mode, it is recommended to use beginFormat/endFormat for data transmission except for 1 min interval.  
+
 ## SMS
 WiFi/MQTT device can send a SMS to device owner phone with **Blinker.sms()** .
 ```
