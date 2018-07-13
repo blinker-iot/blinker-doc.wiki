@@ -247,6 +247,33 @@ uint8_t result_B = Blinker.rgb("RGBKEY", B);
 Blinker.vibrate();
 Blinker.vibrate(255);  
 ```
+## BUILTIN_SWITCH
+APP中默认 **SWITCH** 组件
+### Blinker.switchAvailable()
+是否收到APP发来 **SWITCH** 控制指令
+```
+bool result = Blinker.switchAvailable();
+```
+### Blinker.switchGet()
+读取 **SWITCH** 状态, 打开(ON)时返回true, 关闭(OFF)时返回false
+```
+bool state = Blinker.switchGet();
+```
+### Blinker.switchUpdate()
+发送 **SWITCH** 最新状态, 用户务必在执行完控制动作后返回
+```
+Blinker.switchUpdate();
+```
+### Blinker.switchOn()
+设置 **SWITCH** 状态为打开, 会触发 **Blinker.switchAvailable()**
+```
+Blinker.switchOn();
+```
+### Blinker.switchOff()
+设置 **SWITCH** 状态为关闭, 会触发 **Blinker.switchAvailable()**
+```
+Blinker.switchOff();
+```
 ## NTP time  
 > NTP 目前仅试用于WiFi/MQTT接入  
 ### Blinker.setTimezone()  
