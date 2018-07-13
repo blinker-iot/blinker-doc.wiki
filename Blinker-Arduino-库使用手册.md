@@ -323,6 +323,72 @@ Serial.begin(115200);
 #define BLINKER_PRINTER Serial
 #define BLINKER_DEBUG_ALL  //add this behind
 ```
+## Bridge
+**Bridge** 功能用于 **MQTT** 设备与设备间的通信(无需使用app进行控制).
+### Blinker.bridge()
+填入需要 **Bridge** 桥接通信设备的 **authKey** 建立桥接功能, 桥接成功将返回 true, 桥接失败返回 false.
+```
+char bridgeKey[] = "Your MQTT Secret Key of bridge to device";
+
+bool state = Blinker.bridge(bridgeKey);
+```
+> 建立桥接通信的设备务必属于同一个用户的设备, 一个Diy设备最多可以与4个Diy设备建立桥接通信  
+
+### Blinker.bridgeAvailable()
+检测是否有接收到桥接设备发来的数据
+```
+char bridgeKey[] = "Your MQTT Secret Key of bridge to device";
+
+bool result = Blinker.bridgeAvailable(bridgeKey);
+```
+### Blinker.bridgeRead()
+读取接收到的数据
+```
+char bridgeKey[] = "Your MQTT Secret Key of bridge to device";
+
+String data = Blinker.bridgeRead(bridgeKey);
+```
+`*读取数据最大为 256 字节`
+### Blinker.bridgePrint()
+<!-- 发送数据
+```
+Blinker.print(data);
+``` -->
+发送一个Json数据, 如 {text1:data}
+```
+char bridgeKey[] = "Your MQTT Secret Key of bridge to device";
+
+Blinker.bridgePrint(bridgeKey, text1, data);
+```  
+发送一个带单位的Json数据, eg: {"temp":"30.2 °C"}
+```
+char bridgeKey[] = "Your MQTT Secret Key of bridge to device";
+
+Blinker.bridgePrint(bridgeKey, "temp", 30.2, "°C");
+```
+<!-- >发送的Json数据可以在 Blinker APP 的 TEXT 组件中显示   -->
+
+```
+*发送数据最大为 128 字节  
+*MQTT方式接入时, bridgePrint需间隔1min以上  
+例:  
+Blinker.bridgePrint(bridgeKey, "hello");  
+Blinker.delay(60000);  
+Blinker.bridgePrint(bridgeKey, "world);  
+```  
+
+### Blinker.bridgeBeginFormat()&&Blinker.bridgeEndFormat()
+当使用 **beginFormat** 时, **bridgePrint** 发送出的数据都将以 Json 格式存入发送数据中。 这个发送数据将在使用 **endFormat** 时发送出去。
+```
+Blinker.bridgeBeginFormat();  
+Blinker.bridgePrint(bridgeKey, "Hello","Blinker");
+Blinker.bridgePrint(bridgeKey,"start","end");
+Blinker.bridgePrint(bridgeKey, "number",123);
+Blinker.bridgeEndFormat();
+```
+>使用 endFormat 后, 发送的 Json 数据: {"Hello":"Blinker","start":"end","number":123}  
+>*MQTT方式接入时, 除间隔1min外建议使用 beginFormat/endFormat 进行数据发送  
+
 ## SMS短信
 设备通过MQTT接入时可以使用 **Blinker.sms()** 默认向该设备所属用户注册对应的手机发送一条短信.
 ```
