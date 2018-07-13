@@ -416,6 +416,21 @@ Blinker.bridgeEndFormat();
 >使用 endFormat 后, 发送的 Json 数据: {"Hello":"Blinker","start":"end","number":123}  
 >*MQTT方式接入时, 除间隔1min外建议使用 beginFormat/endFormat 进行数据发送  
 
+## Cloud
+### Blinker.cloudUpdate()
+上传配置信息到云端
+```
+Blinker.cloudUpdate("Hello blinker!");
+```
+> 上传信息数据最大为 256 字节  
+
+### Blinker.cloudGet()
+拉取云端的配置信息
+```
+String cloud_data = Blinker.cloudGet();
+
+BLINKER_LOG2("Blinker.cloudGet(): ", cloud_data);
+```
 ## SMS短信
 设备通过MQTT接入时可以使用 **Blinker.sms()** 默认向该设备所属用户注册对应的手机发送一条短信.
 ```
