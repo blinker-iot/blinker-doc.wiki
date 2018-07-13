@@ -247,7 +247,7 @@ uint8_t result_B = Blinker.rgb("RGBKEY", B);
 Blinker.vibrate();
 Blinker.vibrate(255);  
 ```
-## BUILTIN_SWITCH
+## SWITCH
 APP中默认 **SWITCH** 组件
 ### Blinker.switchAvailable()
 是否收到APP发来 **SWITCH** 控制指令
