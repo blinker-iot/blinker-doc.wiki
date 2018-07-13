@@ -417,6 +417,21 @@ Blinker.bridgeEndFormat();
 >when endFormat, will send Json data: {"Hello":"Blinker","start":"end","number":123}  
 >*When accessing in MQTT mode, it is recommended to use beginFormat/endFormat for data transmission except for 1 min interval.  
 
+## Cloud
+### Blinker.cloudUpdate()
+Upload configuration information to the cloud
+```
+Blinker.cloudUpdate("Hello blinker!");
+```
+> max upload data bytes is 256 bytes  
+
+### Blinker.cloudGet()
+Get the configuration information of the cloud
+```
+String cloud_data = Blinker.cloudGet();
+
+BLINKER_LOG2("Blinker.cloudGet(): ", cloud_data);
+```
 ## SMS
 WiFi/MQTT device can send a SMS to device owner phone with **Blinker.sms()** .
 ```
