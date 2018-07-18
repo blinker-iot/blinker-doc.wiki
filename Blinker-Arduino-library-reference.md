@@ -335,22 +335,7 @@ This function can process incoming commands and perform of Blinker connection wh
 ```
 Blinker.delay(500);
 ```  
-## Debug
-To enable debug prints on the Serial, add this on the top of your sketch:
-```
-#define BLINKER_PRINTER Serial
-```
-Init & enable Serial in `void setup()` :
-```
-Serial.begin(115200);
-```
-You can also use spare HardWareSerial or SoftWareSerial for debug output (you will need an adapter to connect to it with your PC).  
-  
-If you want debug output all detail :
-```
-#define BLINKER_PRINTER Serial
-#define BLINKER_DEBUG_ALL  //add this behind
-```
+
 ## Bridge
 **Bridge** can be used for **MQTT** Device-to-Device communication(no app control).
 ### Blinker.bridge()
@@ -585,6 +570,23 @@ Qlty | Air quality, value range: excellent, good, mild pollution, moderate pollu
 | so2 | sulfur dioxide | 30 |
 | co | carbon monoxide | 15 |
 | o3 | Ozone | 20 |
+
+## Debug
+To enable debug prints on the Serial, add this on the top of your sketch:
+```
+#define BLINKER_PRINTER Serial
+```
+Init & enable Serial in `void setup()` :
+```
+Serial.begin(115200);
+```
+You can also use spare HardWareSerial or SoftWareSerial for debug output (you will need an adapter to connect to it with your PC).  
+  
+If you want debug output all detail :
+```
+#define BLINKER_PRINTER Serial
+#define BLINKER_DEBUG_ALL  //add this behind
+```
 
 ## LOG
 After enabled debug, you can use **BLINKER_LOG()** to debug output:
