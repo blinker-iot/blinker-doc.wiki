@@ -334,22 +334,7 @@ Blinker.delay(500);
 ```
 >*为了连接设备成功, 需要延时时务必使用该函数;  
 >使用此函数可以在延时期间连接设备及接收数据并处理数据, 延时完成后才能执行后面的程序;  
-## Debug
-将这行代码添加到你的工程文件第一行, 以启用串口调试输出功能:
-```
-#define BLINKER_PRINTER Serial
-```
-在 `void setup()` 中初始化串口Serial :
-```
-Serial.begin(115200);
-```
-你可以用额外的硬件串口 (HardWareSerial) 或者软串口 (SoftWareSerial) 来调试输出 (你需要额外的适配器将该串口连接到你的电脑上).  
-  
-如果你想调试输出更多细节信息 :
-```
-#define BLINKER_PRINTER Serial
-#define BLINKER_DEBUG_ALL  //add this behind
-```
+
 ## Bridge
 **Bridge** 功能用于 **MQTT** 设备与设备间的通信(无需使用app进行控制).
 ### Blinker.bridge()
@@ -585,7 +570,22 @@ String aqi = Blinker.aqi(location);
 | co | 一氧化碳 | 15 |
 | o3 | 臭氧 | 20 |  
 
-
+## Debug
+将这行代码添加到你的工程文件第一行, 以启用串口调试输出功能:
+```
+#define BLINKER_PRINTER Serial
+```
+在 `void setup()` 中初始化串口Serial :
+```
+Serial.begin(115200);
+```
+你可以用额外的硬件串口 (HardWareSerial) 或者软串口 (SoftWareSerial) 来调试输出 (你需要额外的适配器将该串口连接到你的电脑上).  
+  
+如果你想调试输出更多细节信息 :
+```
+#define BLINKER_PRINTER Serial
+#define BLINKER_DEBUG_ALL  //add this behind
+```
 ## LOG
 开启调试输出 (Debug) 后可以使用 **BLINKER_LOG()** 打印输出调试信息:
 ```
