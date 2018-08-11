@@ -85,7 +85,7 @@ void setup() {
 ## 连接管理
 ### Blinker.connect()
 建立 **Blinker** 设备间连接并返回连接状态, 默认超时时间为10秒
-```
+```arduino
 bool result = Blinker.connect();  
   
 
@@ -94,17 +94,17 @@ bool result = Blinker.connect(timeout);
 ```
 ### Blinker.disconnect()
 断开 **Blinker** 设备间连接
-```
+```arduino
 Blinker.disconnect();
 ```
 ### Blinker.connected()
 返回 **Blinker** 设备间连接状态
-```
+```arduino
 bool result = Blinker.connected();
 ```
 ### Blinker.run()
 此函数需要频繁调用以保持设备间连接及处理收到的数据, 建议放在 **loop()** 函数中
-```
+```arduino
 void loop() {
     Blinker.run();
 }
@@ -112,31 +112,31 @@ void loop() {
 ## 数据管理
 ### Blinker.available()
 检测是否有接收到数据
-```
+```arduino
 bool result = Blinker.available();
 ```
 ### Blinker.readString()
 读取接收到的数据
-```
+```arduino
 String data = Blinker.readString();
 ```
 `*读取数据最大为 256 字节`
 ### Blinker.print()
 发送数据
-```
+```arduino
 Blinker.print(data);
 ```
 发送一个Json数据, 如 {text1:data}
-```
+```arduino
 Blinker.print(text1, data);
 ```  
 发送一个带单位的Json数据, eg: {"temp":"30.2 °C"}
-```
+```arduino
 Blinker.print("temp", 30.2, "°C");
 ```
->发送的Json数据可以在 Blinker APP 的 TEXT 组件中显示  
+<!-- >发送的Json数据可以在 Blinker APP 的 TEXT 组件中显示   -->
 
-```
+```arduino
 *发送数据最大为 128 字节  
 *MQTT方式接入时, print需间隔1s以上  
 例:  
@@ -145,9 +145,9 @@ Blinker.delay(1000);
 Blinker.print("world);  
 ```  
 
-### Blinker.beginFormat() && Blinker.endFormat()
+### Blinker.beginFormat()&&Blinker.endFormat()
 当使用 **beginFormat** 时, **print** 发送出的数据都将以 Json 格式存入发送数据中。 这个发送数据将在使用 **endFormat** 时发送出去。
-```
+```arduino
 Blinker.beginFormat();  
 Blinker.print("Hello","Blinker");
 Blinker.print("start","end");
@@ -155,57 +155,327 @@ Blinker.print("number",123);
 Blinker.endFormat();
 ```
 >使用 endFormat 后, 发送的 Json 数据: {"Hello":"Blinker","start":"end","number":123}  
-
+>*MQTT方式接入时, 除间隔1s外建议使用 beginFormat/endFormat 进行数据发送  
 
 ### Blinker.notify()
-使用 **notify** 时, 发送数据以感叹号开始, 将会发送消息通知到app, 否则将会发送Json数据到app  
+使用 **notify** 时, 发送数据以感叹号开始, 将会发送消息通知到app, 否则将会发送正常Json数据到app  
 
 发送通知
-```
+```arduino
 Blinker.notify("!notify");
 ```
 发送Json数据, 如 {"notice":"notify"}
-```
+```arduino
 Blinker.notify("notify");
 ```
 
-## App Widgets
-### Blinker.wInit()
-组件初始化, 建议在使用前初始化 **Button** 、**Slider** 、 **Toggle** 及 **RGB**
-```
-Blinker.wInit("ButtonName", W_BUTTON);  
-Blinker.wInit("SliderName", W_SLIDER);  
-Blinker.wInit("ToggleName", W_TOGGLE);  
-Blinker.wInit("RGBName", W_RGB);//键词, 类型  
-```
->类型:  
->W_BUTTON 按键  
->W_SLIDER 滑动条  
->W_TOGGLE 开关  
->W_RGB RGB调色板  
->以上四种组件数量限制为 16个/种
+## 心跳包
+app定时向设备发送心跳包, 设备收到心跳包后会返回设备当前状态  
+如果用户有自定义状态需要在收到心跳包时返回, 可调用以下函数:  
 
-### Blinker.button() 
-读取开关/按键数据, 按下(Pressed)时返回true, 松开(Released)时返回false
+**Blinker.attachHeartbeat()**  
+用户自定义状态返回的回调函数:
 ```
-bool result = Blinker.button("Button1");
+void heartbeat()
+{
+    if (switch_state) BUILTIN_SWITCH.print("on");
+    else BUILTIN_SWITCH.print("off");
+}
 ```
-### Blinker.slider()
-读取滑动条数据
+注册回调函数:
 ```
-uint8_t result = Blinker.slider("Slider1");
+Blinker.attachHeartbeat(heartbeat);
 ```
-### Blinker.toggle() 
-读取拨动开关数据, 打开(ON)时返回true, 关闭(OFF)时返回false
+
+## App组件
+### BlinkerButton  
+按键组件在App中可以设置 按键/开关/自定义 三种模式:  
+- **按键** 模式下支持 点按/长按/释放(tap/pre/pup) 三个动作  
+- **开关** 模式下支持 打开/关闭(on/off) 两个动作  
+- **自定义** 模式下支持 自定义指令 发送  
+
+**函数** :
+- attach()  
+    *BlinkerButton.attach()*  
+    注册按键的回调函数, 当收到指令时会调用该回调函数
+- icon()  
+    *BlinkerButton.icon()*  
+    设置按键中显示的图标(icon), [图标列表及对应图标名称见](https://fontawesome.com/)
+- color()  
+    *BlinkerButton.color()*  
+    设置按键中显示图标的颜色, [HTML颜色表](http://www.w3school.com.cn/tags/html_ref_colornames.asp)  
+- text()  
+    *BlinkerButton.text()*  
+    设置按键中显示的名字或者描述  
+    *BlinkerButton.text(text1)*  
+    一段描述文字  
+    *BlinkerButton.text(text1, text2)*  
+    两段描述文字  
+- print()  
+    *BlinkerButton.print()*  
+    发送按键当前的状态(多用于开关模式下反馈开关状态), 并将以上设置一并发送到APP
+  
+初始化, 创建对象
+```arduino
+#define BUTTON_1 "ButtonKey"
+
+BlinkerButton Button1(BUTTON_1);
 ```
-bool result = Blinker.toggle("Toggle1");
+用于处理 **button** 收到数据的回调函数
+```arduino
+void button1_callback(const String & state)
+{
+    digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));
+    BLINKER_LOG2("get button state: ", state);
+
+    Button1.icon("icon_1");
+    Button1.color("#FFFFFF");
+    Button1.text("Your button name or describe");
+    Button1.print("on");
+}
 ```
-### Blinker.joystick()
-读取摇杆数据
+
+在 **setup()** 中注册回调函数
+```arduino
+Button1.attach(button1_callback);
 ```
-uint8_t result_X = Blinker.joystick(J_Xaxis);
-uint8_t result_Y = Blinker.joystick(J_Yaxis);
+
+> 在回调函数中, **state** 的值为:  
+> - **按键** : "tap"(点按); "pre"(长按); "pup"(释放)  
+> - **开关** : "on"(打开); "off"(关闭)  
+> - **自定义** : 用户设置的值  
+>   
+> *也可以在创建对象时注册回调函数:
+>> BlinkerButton Button1(BUTTON_1, button1_callback);  
+
+
+### BlinkerRGB  
+颜色组件, 用于读取/设置RGB及亮度值  
+
+**函数** :
+- attach()  
+    *BlinkerRGB.attach()*  
+    设置颜色组件的回调函数, 当收到指令时会调用该回调函数
+- brightness()  
+    *BlinkerRGB.brightness()*  
+    设置颜色组件的亮度值
+- print()  
+    *BlinkerRGB.print()*  
+    发送用户需要的RGB数值及亮度值到APP  
+    *BlinkerRGB.print(R, G, B)*  
+    发送RGB及前一次设置的亮度值  
+    *BlinkerRGB.print(R, G, B, Brightness)*  
+    发送RGB及亮度值
+
+初始化, 创建对象
+```arduino
+#define RGB_1 "RGBKey"
+
+BlinkerRGB RGB1(RGB_1);
 ```
+用于处理 **RGB** 收到数据的回调函数
+```arduino
+void rgb1_callback(uint8_t r_value, uint8_t g_value, 
+                    uint8_t b_value, uint8_t bright_value)
+{
+    digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));
+    BLINKER_LOG2("R value: ", r_value);
+    BLINKER_LOG2("G value: ", g_value);
+    BLINKER_LOG2("B value: ", b_value);
+    BLINKER_LOG2("Rrightness value: ", bright_value);
+}
+```
+
+在 **setup()** 中注册回调函数
+```arduino
+RGB1.attach(rgb1_callback);
+```
+> *也可以在创建对象时注册回调函数:
+>> BlinkerRGB RGB1(RGB_1, rgb1_callback);  
+
+<!-- BlinkerRGB.attach()
+> 设置颜色组件的回调函数, 当收到指令时会调用该回调函数   
+
+BlinkerRGB.brightness()
+> 设置颜色组件的亮度值     
+
+BlinkerRGB.print()
+> 发送用户需要的RGB数值及亮度值到APP  
+>> BlinkerRGB.print(R, G, B)  //发送RGB及前一次设置的亮度值  
+>> BlinkerRGB.print(R, G, B, Brightness)  //发送RGB及亮度值   -->
+
+### BlinkerSlider
+滑动条组件, 用于读取/设置滑动条  
+
+**函数** :  
+- attach()  
+    *BlinkerSlider.attach()*  
+    设置滑动条组件的回调函数, 当收到指令时会调用该回调函数  
+- color()  
+    *BlinkerSlider.color()*  
+    设置滑动条组件的颜色 
+- print()  
+    *BlinkerSlider.print()*  
+    发送用户需要的滑动条数值及设置的颜色到APP
+
+初始化, 创建对象
+```arduino
+#define Slider_1 "SliderKey"
+
+BlinkerSlider Slider1(Slider_1);
+```
+用于处理 **RGB** 收到数据的回调函数
+```arduino
+void slider1_callback(int32_t value)
+{
+    digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));
+    BLINKER_LOG2("get slider value: ", value);
+}
+```
+
+在 **setup()** 中注册回调函数
+```arduino
+Slider1.attach(slider1_callback);
+```
+> *也可以在创建对象时注册回调函数:
+>> Slider1(Slider_1, slider1_callback); 
+
+<!-- BlinkerSlider.attach()
+> 设置滑动条组件的回调函数, 当收到指令时会调用该回调函数  
+
+BlinkerSlider.color()
+> 设置滑动条组件的颜色     
+
+BlinkerSlider.print()
+> 发送用户需要的滑动条数值及设置的颜色到APP   -->
+ 
+
+### BlinkerNumber
+数字组件, 用于发送数据到APP, 显示数字数据  
+
+**函数** :
+- icon()  
+    *BlinkerNumber.icon()*  
+    设置数字组件中显示的图标(icon), [图标列表及对应图标名称见](https://fontawesome.com/)
+- color()  
+    *BlinkerNumber.color()*  
+    设置数字组件的颜色, [HTML颜色表](http://www.w3school.com.cn/tags/html_ref_colornames.asp)
+- unit()  
+    *BlinkerNumber.unit()*  
+    设置数字组件中显示的数值的单位  
+- print()  
+    *BlinkerNumber.print()*  
+    发送数字组件当前的数值, 并将以上设置一并发送到APP  
+
+初始化, 创建对象
+```arduino
+#define NUM_1 "NUMKey"
+
+BlinkerNumber NUM1(NUM_1);
+```
+
+<!-- BlinkerNumber.icon()
+> 设置数字组件中显示的图标(icon), 图标列表及对应图标名称见:  
+
+BlinkerNumber.color()
+> 设置数字组件的颜色, [HTML颜色表](http://www.w3school.com.cn/tags/html_ref_colornames.asp)  
+
+BlinkerNumber.unit()
+> 设置数字组件中显示的数值的单位  
+
+BlinkerNumber.print()
+> 发送数字组件当前的数值, 并将以上设置一并发送到APP   -->
+
+### BlinkerText
+文字组件, 用于发送数据到APP, 显示文字数据  
+
+**函数** :
+- print()  
+    *BlinkerText.print()*  
+    发送文字到APP  
+    *BlinkerText.print(text1)*  
+    发送一段文字  
+    *BlinkerText.print(text1, text2)*  
+    发送两段文字  
+
+初始化, 创建对象
+```arduino
+#define TEXTE_1 "TextKey"
+
+BlinkerText Text1(TEXTE_1);
+```
+
+<!-- BlinkerText.print()
+> 发送文字到APP
+>> BlinkerText.print(text1)  //发送一段文字  
+>> BlinkerText.print(text1, text2)  //发送两段文字  -->
+
+### BlinkerJoystick
+摇杆组件, 读取摇杆X Y 轴的数据  
+
+**函数** :
+- attach()  
+    *BlinkerJoystick.attach()*  
+    设置摇杆组件的回调函数, 当收到指令时会调用该回调函数  
+
+初始化, 创建对象
+```arduino
+#define JOY_1 "JOYKey"
+
+BlinkerJoystick JOY1(JOY_1);
+```  
+
+用于处理 **BlinkerJoystick** 收到数据的回调函数
+```arduino
+void joystick1_callback(uint8_t xAxis, uint8_t yAxis)
+{
+    BLINKER_LOG2("Joystick1 X axis: ", xAxis);
+    BLINKER_LOG2("Joystick1 Y axis: ", yAxis);
+}
+```
+
+在 **setup()** 中注册回调函数
+```arduino
+JOY1.attach(joystick1_callback);
+```
+> *也可以在创建对象时注册回调函数:
+>> BlinkerJoystick JOY1(JOY_1, joystick1_callback);  
+
+<!-- Joystick.attach()
+> 设置摇杆组件的回调函数, 当收到指令时会调用该回调函数   -->
+
+### BUILTIN_SWITCH
+开关组件, 读取/设置默认开关的状态
+
+**函数** :
+- attach()  
+    *BUILTIN_SWITCH.attach()*  
+    设置开关的回调函数, 当收到指令时会调用该回调函数  
+- print()  
+    *BUILTIN_SWITCH.print()*
+    发送开关当前的状态(多用于反馈开关状态)到APP  
+
+用于处理 **BUILTIN_SWITCH** 收到数据的回调函数
+```arduino
+void switch_callback(const String & state)
+{
+    digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));
+    BLINKER_LOG2("get switch state: ", state);
+
+    BUILTIN_SWITCH.print("on");
+}
+```
+
+在 **setup()** 中注册回调函数
+```arduino
+BUILTIN_SWITCH.attach(switch_callback);
+```
+
+<!-- > **BUILTIN_SWITCH.attach()**  
+> 设置开关的回调函数, 当收到指令时会调用该回调函数  
+> **BUILTIN_SWITCH.print()**
+> 发送开关当前的状态(多用于反馈开关状态)到APP   -->
+
 ### Blinker.ahrs()
 开启手机 **AHRS** 功能
 ```
@@ -234,48 +504,15 @@ String result_LAT = Blinker.gps(LAT);
 > LONG 经度  
 > LAT 维度  
 
-### Blinker.rgb()
-读取 **RGB** 数据
-```
-uint8_t result_R = Blinker.rgb("RGBKEY", R);
-uint8_t result_G = Blinker.rgb("RGBKEY", G);
-uint8_t result_B = Blinker.rgb("RGBKEY", B);
-```
 ### Blinker.vibrate()
 发送手机振动指令, 震动时间, 单位ms 毫秒, 数值范围0-1000, 默认为500
 ```
 Blinker.vibrate();
 Blinker.vibrate(255);  
 ```
-## SWITCH
-APP中默认 **SWITCH** 组件
-### Blinker.switchAvailable()
-是否收到APP发来 **SWITCH** 控制指令
-```
-bool result = Blinker.switchAvailable();
-```
-### Blinker.switchGet()
-读取 **SWITCH** 状态, 打开(ON)时返回true, 关闭(OFF)时返回false
-```
-bool state = Blinker.switchGet();
-```
-### Blinker.switchUpdate()
-发送 **SWITCH** 最新状态, 用户务必在执行完控制动作后返回
-```
-Blinker.switchUpdate();
-```
-### Blinker.switchOn()
-设置 **SWITCH** 状态为打开, 会触发 **Blinker.switchAvailable()**
-```
-Blinker.switchOn();
-```
-### Blinker.switchOff()
-设置 **SWITCH** 状态为关闭, 会触发 **Blinker.switchAvailable()**
-```
-Blinker.switchOff();
-```
-## NTP time  
+## NTP时间  
 > NTP 目前仅试用于WiFi/MQTT接入  
+
 ### Blinker.setTimezone()  
 设置时区, 如: 北京时间为+8:00  
 ```
@@ -334,6 +571,7 @@ Blinker.delay(500);
 ```
 >*为了连接设备成功, 需要延时时务必使用该函数;  
 >使用此函数可以在延时期间连接设备及接收数据并处理数据, 延时完成后才能执行后面的程序;  
+
 
 ## Bridge
 **Bridge** 功能用于 **MQTT** 设备与设备间的通信(无需使用app进行控制).
@@ -408,6 +646,7 @@ Blinker.bridgeEndFormat();
 Blinker.cloudUpdate("Hello blinker!");
 ```
 > 上传信息数据最大为 256 字节  
+> *限制 1次/分钟  
 
 ### Blinker.cloudGet()
 拉取云端的配置信息
@@ -416,19 +655,22 @@ String cloud_data = Blinker.cloudGet();
 
 BLINKER_LOG2("Blinker.cloudGet(): ", cloud_data);
 ```
+> *限制 1次/分钟  
+
 ## SMS短信
-设备通过MQTT接入时可以使用 **Blinker.sms()** 默认向该设备所属用户注册对应的手机发送一条短信.
+设备通过 **MQTT** 接入时可以使用 **Blinker.sms()** 默认向该设备所属用户注册对应的手机发送一条短信.
 ```
 Blinker.sms("Hello blinker! Button pressed!");
 ```
 >注: 每个用户短信使用限制为 10条/天/人, 20字/条  
 >目前diy用户只能向设备所属用户注册对应的手机发送短信  
+> *限制 1次/分钟  
   
 后期将增加功能，付费用户可以在app端设置10个短信接收手机号, 对其中一个手机号发送一条信息
 ```
 char phone[] = "18712345678";
 Blinker.sms("Hello blinker! Button pressed!", phone);
-```
+```  
 
 >**注意**  
 >- 禁止发送互联网金融相关的所有内容，包括验证码、系统通知和营销推广短信  
@@ -438,7 +680,7 @@ Blinker.sms("Hello blinker! Button pressed!", phone);
 >- 如出现违法违规或者损害到相关他人权益的,平台将保留最终追究的权利！请各会员严格遵守规范要求，加强自身业务安全，健康发送短信  
 
 ## 天气查询
-设备通过 **WiFi/MQTT** 接入时可以使用 **Blinker.weather()** 查询天气情况.
+设备通过 **MQTT** 接入时可以使用 **Blinker.weather()** 查询天气情况.
 ```
 String weather_default = Blinker.weather();//默认查询设备ip所属地区的当前时刻的天气情况
 
@@ -446,6 +688,7 @@ String weather_chengdu = Blinker.weather("chengdu");//查询成都市当前时�
 
 String weather_beijing = Blinker.weather("beijing");//查询北京市当前时刻的天气情况
 ```
+> *限制 1次/分钟  
 
 ```
 String location = "chengdu";//传入参数为对应城市拼音/英文
@@ -453,20 +696,20 @@ String weather = Blinker.weather(location);
 ```
 **返回信息中字段及信息说明**  
 
-| 参数 | 描述 | 示例 |
-| - | - | - |
-| fl | 体感温度，默认单位：摄氏度 | 23 |
-| tmp | 温度，默认单位：摄氏度 | 21 |
-| cond_code | 实况天气状况代码 | 100 |
-| cond_txt | 实况天气状况描述 | 晴 |
-| wind_deg | 风向360角度 | 305 |
-| wind_dir | 风向 | 西北 |
-| wind_sc | 风力 | 3 |
-| wind_spd | 风速，公里/小时 | 15 |
-| hum | 相对湿度 | 40 |
-| pcpn | 降水量 | 0 |
-| vis | 实况天气状况代码 | 100 |
-| cloud | 云量 | 23 |
+| 参数 | 描述 | 示例 
+| - | - | - 
+| fl | 体感温度，默认单位：摄氏度 | 23 
+| tmp | 温度，默认单位：摄氏度 | 21 
+| cond_code | 实况天气状况代码 | 100 
+| cond_txt | 实况天气状况描述 | 晴 
+| wind_deg | 风向360角度 | 305 
+| wind_dir | 风向 | 西北 
+| wind_sc | 风力 | 3 
+| wind_spd | 风速，公里/小时 | 15 
+| hum | 相对湿度 | 40 
+| pcpn | 降水量 | 0 
+| vis | 实况天气状况代码 | 100 
+| cloud | 云量 | 23 
 
 **天气代码对照表**  
 
@@ -542,7 +785,7 @@ String weather = Blinker.weather(location);
 | 999 | 未知 | Unknown |
 
 ## AQI查询
-设备通过 **WiFi/MQTT** 接入时可以使用 **Blinker.aqi()** 查询空气质量情况.
+设备通过 **MQTT** 接入时可以使用 **Blinker.aqi()** 查询空气质量情况.
 ```
 String aqi_default = Blinker.aqi();//默认查询设备ip所属地区的当前时刻的空气质量情况
 
@@ -550,6 +793,7 @@ String aqi_chengdu = Blinker.aqi("chengdu");//查询成都市当前时刻的空�
 
 String aqi_beijing = Blinker.aqi("beijing");//查询北京市当前时刻的空气质量情况
 ```
+> *限制 1次/分钟  
 
 ```
 String location = "chengdu";//传入参数为对应城市拼音/英文
@@ -570,6 +814,13 @@ String aqi = Blinker.aqi(location);
 | co | 一氧化碳 | 15 |
 | o3 | 臭氧 | 20 |  
 
+
+<!-- | Name | Academy | score | 
+| - | :-: | -: | 
+| Harry Potter | Gryffindor| 90 | 
+| Hermione Granger | Gryffindor | 100 | 
+| Draco Malfoy | Slytherin | 90 | -->
+
 ## Debug
 将这行代码添加到你的工程文件第一行, 以启用串口调试输出功能:
 ```
@@ -586,6 +837,7 @@ Serial.begin(115200);
 #define BLINKER_PRINTER Serial
 #define BLINKER_DEBUG_ALL  //add this behind
 ```
+
 ## LOG
 开启调试输出 (Debug) 后可以使用 **BLINKER_LOG()** 打印输出调试信息:
 ```
@@ -600,4 +852,5 @@ BLINKER_LOG6("detail message 1", " 2", " 3", " 4", " 5", " 6");
 # 感谢
 [WebSockets](https://github.com/Links2004/arduinoWebSockets) - Blinker 用这个库建立了一个 websocket 服务器  
 [Adafruit_MQTT_Library](https://github.com/adafruit/Adafruit_MQTT_Library) - Blinker 用这个库建立了一个 MQTT 客户端
+[ArduinoJson](https://github.com/bblanchon/ArduinoJson) - Blinker 用这个库解析Json数据  
 
