@@ -136,7 +136,7 @@ Prints a Json data with unit to Blinkrt app, eg: {"temp":"30.2 °C"}
 ```
 Blinker.print("temp", 30.2, "°C");
 ```
->Json data can display in the Blinker TEXT widget  
+<!-- >Json data can display in the Blinker TEXT widget     -->
 
 `*max send data bytes is 128bytes`
 ```
@@ -172,43 +172,265 @@ send Json data, eg: {"notice":"notify"}
 Blinker.notify("notify");
 ```  
 
-## App Widgets
-### Blinker.wInit()
-Init widget, **Button** **Slider** **Toggle** and **RGB** widget recommended to initialize before use.
+## heartbeat
+The app periodically sends a heartbeat packet to the device, and the device returns the current state of the device after receiving the heartbeat packet.
+If the user has a custom state that needs to be returned when the heartbeat packet is received, the following function can be called:  
+**Blinker.attachHeartbeat()**  
+Callback function returned by user-defined state:
 ```
-Blinker.wInit("ButtonName", W_BUTTON);  
-Blinker.wInit("SliderName", W_SLIDER);  
-Blinker.wInit("ToggleName", W_TOGGLE);  
-Blinker.wInit("ToggleName", W_RGB);//keyName, type  
+void heartbeat()
+{
+    if (switch_state) BUILTIN_SWITCH.print("on");
+    else BUILTIN_SWITCH.print("off");
+}
 ```
->type:  
->W_BUTTON Button  
->W_SLIDER Slider  
->W_TOGGLE toggle  
->W_RGB RGB palette  
->The number is limit to 16 per widgets.
+Registration callback function:
+```
+Blinker.attachHeartbeat(heartbeat);
+```
 
-### Blinker.button() 
-Device receives an update of **Button** state from app, return true when **Pressed**, return false when **Released**.
+## App Widgets
+### BlinkerButton
+The button components can be set in the app. Button/Switch/Custom Three modes:  
+- **button** mode support Tap / long press / release (tap / pre / pup) three actions  
+- **Switch** mode support on/off Two actions  
+- **Custom** mode support Custom command Send  
+
+**Function**:  
+- attach()  
+    *BlinkerButton.attach()*  
+    Registration callback function of this button, which is called when the instruction is received.  
+- icon()  
+    *BlinkerButton.icon()*  
+    Set the icon of the button displayed in the app, [icon list and icon name] (https://fontawesome.com/)  
+- color()  
+    *BlinkerButton.color()*  
+    Set the color of the button displayed in the app, [HTML Color Table] (http://www.w3school.com.cn/tags/html_ref_colornames.asp)  
+- text()  
+    *BlinkerButton.text()*  
+    Set the name or description displayed in the button  
+    *BlinkerButton.text(text1)*  
+    Descriptive text  
+    *BlinkerButton.text(text1, text2)*  
+    Two paragraph descriptions  
+- print()  
+    *BlinkerButton.print()*  
+    Send the current state of the button (usually used in the feedback state of the switch mode), and send the above settings to the APP    
+
+Initialize, create object  
+```arduino
+#define BUTTON_1 "ButtonKey"
+
+BlinkerButton Button1(BUTTON_1);
 ```
-bool result = Blinker.button("Button1");
+Callback function for handling **button** received data  
+```arduino
+Void button1_callback(const String & state)
+{
+     digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));
+     BLINKER_LOG2("get button state: ", state);
+
+     Button1.icon("icon_1");
+     Button1.color("#FFFFFF");
+     Button1.text("Your button name or describe");
+     Button1.print("on");
+}
+```
+
+Register callback function in **setup()**
+```arduino
+Button1.attach(button1_callback);
 ```  
-### Blinker.slider()
-Return the latest update of **Slider** value from app
+
+> In the callback function, the value of **state** is:  
+> - **button**: "tap" (tap); "pre" (long press); "pup" (release)  
+> - **Switch** : "on" (open); "off" (off)  
+> - **Custom ** : User-set value  
+>  
+> * You can also register a callback function when creating an object:  
+>> BlinkerButton Button1(BUTTON_1, button1_callback);  
+
+### BlinkerRGB  
+RGB widget for reading/setting RGB and brightness values   
+
+**Function**:  
+- attach()   
+    *BlinkerRGB.attach()*  
+    Set the callback function of the RGB widget, which will be called when the instruction is received.  
+- brightness()  
+    *BlinkerRGB.brightness()*  
+    Set the brightness value of the RGB widget  
+- print()  
+    *BlinkerRGB.print()*  
+    Send the RGB value and brightness value required by the user to the APP  
+    *BlinkerRGB.print(R, G, B)*  
+    Send RGB and the brightness value of the previous setting  
+    *BlinkerRGB.print(R, G, B, Brightness)*  
+    Send RGB and brightness values  
+
+Initialize, create object
+```arduino
+#define RGB_1 "RGBKey"
+
+BlinkerRGB RGB1 (RGB_1);
 ```
-uint8_t result = Blinker.slider("Slider1");
+Callback function for handling **RGB** received data
+```arduino
+Void rgb1_callback(uint8_t r_value, uint8_t g_value,
+                    Uint8_t b_value, uint8_t bright_value)
+{
+    digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));
+    BLINKER_LOG2("R value: ", r_value);
+    BLINKER_LOG2("G value: ", g_value);
+    BLINKER_LOG2("B value: ", b_value);
+    BLINKER_LOG2("Rrightness value: ", bright_value);
+}
 ```
-### Blinker.toggle() 
-Device receives an update of **Toggle** state from app, return true when **ON**, return false when **OFF**.
+
+Register callback function in **setup()**
+```arduino
+RGB1.attach(rgb1_callback);
 ```
-bool result = Blinker.toggle("ToggleKey1");
+> * You can also register a callback function when creating an object:  
+>> BlinkerRGB RGB1 (RGB_1, rgb1_callback);  
+
+### BlinkerSlider
+Slider assembly for reading/setting sliders
+
+**Function**:
+- attach()  
+     *BlinkerSlider.attach()*  
+     Set the callback function of the slider widget, which will be called when the instruction is received.  
+- color()  
+     *BlinkerSlider.color()*  
+     Set the color of the slider assembly  
+- print()  
+     *BlinkerSlider.print()*  
+     Send the user's required slider value and the color to the APP  
+
+Initialize, create object
+```arduino
+#define Slider_1 "SliderKey"
+
+BlinkerSlider Slider1(Slider_1);
 ```
-### Blinker.joystick()
-Return the latest update of **Joystick** value from app
+Callback function for handling **RGB** received data
+```arduino
+Void slider1_callback(int32_t value)
+{
+     digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));
+     BLINKER_LOG2("get slider value: ", value);
+}
 ```
-uint8_t result_X = Blinker.joystick(J_Xaxis);
-uint8_t result_Y = Blinker.joystick(J_Yaxis);
+
+Register callback function in **setup()**
+```arduino
+Slider1.attach(slider1_callback);
+```  
+> * You can also register a callback function when creating an object:  
+>> Slider1(Slider_1, slider1_callback);  
+
+### BlinkerNumber
+nubmer widget, used to send data to APP, display digital data
+
+**Function**:
+- icon()  
+     *BlinkerNumber.icon()*  
+     Set the icon displayed in the nubmer widget, [see icon list and corresponding icon name] (https://fontawesome.com/)  
+- color()  
+     *BlinkerNumber.color()*  
+     Set the color of the nubmer widget, [HTML color table] (http://www.w3school.com.cn/tags/html_ref_colornames.asp)  
+- unit()  
+     *BlinkerNumber.unit()*  
+     Set the unit of the numeric value displayed in the nubmer widget  
+- print()  
+     *BlinkerNumber.print()*  
+     Send the current value of the nubmer widget and send the above settings to the APP   
+
+Initialize, create object
+```arduino
+#define NUM_1 "NUMKey"
+
+BlinkerNumber NUM1(NUM_1);
 ```
+
+### BlinkerText
+Text widget, used to send data to APP, display text data  
+
+**Function**:  
+- print()  
+     *BlinkerText.print()*  
+     Send text to APP  
+     *BlinkerText.print(text1)*  
+     Send a paragraph of text  
+     *BlinkerText.print(text1, text2)*  
+     Send two paragraphs of text  
+
+Initialize, create object
+```arduino
+#define TEXTE_1 "TextKey"
+
+BlinkerText Text1(TEXTE_1);
+```
+
+### BlinkerJoystick
+Joystick widget, reading data from the joystick X Y axis  
+
+**Function**:  
+- attach()  
+     *BlinkerJoystick.attach()*  
+     Set the callback function of the Joystick widget, which will be called when the instruction is received.  
+
+Initialize, create object
+```arduino
+#define JOY_1 "JOYKey"
+
+BlinkerJoystick JOY1(JOY_1);
+```
+
+Callback function for handling **BlinkerJoystick** received data
+```arduino
+Void joystick1_callback(uint8_t xAxis, uint8_t yAxis)
+{
+     BLINKER_LOG2("Joystick1 X axis: ", xAxis);
+     BLINKER_LOG2("Joystick1 Y axis: ", yAxis);
+}
+```
+
+Register callback function in **setup()**
+```arduino
+JOY1.attach(joystick1_callback);
+```
+> * You can also register a callback function when creating an object:  
+>> BlinkerJoystick JOY1(JOY_1, joystick1_callback);  
+
+### BUILTIN_SWITCH
+Switch widget, read/set the state of the default switch  
+
+**Function**:  
+- attach()  
+     *BUILTIN_SWITCH.attach()*  
+     Set the callback function of the Switch widget, which will be called when the instruction is received.  
+- print()  
+     *BUILTIN_SWITCH.print()*  
+     Send the current state of the Switch widget(used mostly for feedback switch status) to APP  
+
+Callback function for handling **BUILTIN_SWITCH** received data
+```arduino
+Void switch_callback(const String & state)
+{
+     digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));
+     BLINKER_LOG2("get switch state: ", state);
+
+     BUILTIN_SWITCH.print("on");
+}
+```
+
+Register callback function in **setup()**
+```arduino
+BUILTIN_SWITCH.attach(switch_callback);
+```  
+
 ### Blinker.ahrs()
 Send **AHRS** attach commond to Blinker
 ```
@@ -237,45 +459,11 @@ String result_LAT = Blinker.gps(LAT);
 > LONG for longitude  
 > LAT for latitude  
 
-### Blinker.rgb()
-Return the latest update of **RGB** value from app
-```
-uint8_t result_R = Blinker.rgb("RGBKEY", R);  
-uint8_t result_G = Blinker.rgb("RGBKEY", G);  
-uint8_t result_B = Blinker.rgb("RGBKEY", B);
-```
 ### Blinker.vibrate()
 Send vibrate commond to Blinker, default vibration time is 500 milliseconds
 ```
 Blinker.vibrate();
 Blinker.vibrate(255);  
-```
-## SWITCH
-APP default widget **SWITCH** 
-### Blinker.switchAvailable()
-Return true if get **SWITCH** control command
-```
-bool result = Blinker.switchAvailable();
-```
-### Blinker.switchGet()
-Get **SWITCH** state, when state ON return true, when state OFF return false
-```
-bool state = Blinker.switchGet();
-```
-### Blinker.switchUpdate()
-Update **SWITCH** state to app, user must return after performing the control action
-```
-Blinker.switchUpdate();
-```
-### Blinker.switchOn()
-Set **SWITCH** state ON, wiil call **Blinker.switchAvailable()**
-```
-Blinker.switchOn();
-```
-### Blinker.switchOff()
-Set **SWITCH** state OFF, wiil call **Blinker.switchAvailable()**
-```
-Blinker.switchOff();
 ```
 ## NTP time  
 > NTP now just support WiFi/MQTT  
