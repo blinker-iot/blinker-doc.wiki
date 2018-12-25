@@ -1,5 +1,5 @@
 # 中文文档已转移到：  
-https://doc.blinker-iot.com  
+https://doc.blinker.app  
 
 # blinker 轻松物联网  
 ## blinker是什么？  
