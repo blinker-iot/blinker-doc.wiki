@@ -1,5 +1,5 @@
 # 中文文档：  
-https://doc.blinker.app  
+https://diandeng.tech/doc 
 
 
 Blinker官方网站：https://diandeng.tech  
